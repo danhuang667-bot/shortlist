@@ -1,0 +1,5 @@
+interface:
+  display_name: "Shortlist"
+  short_description: "为图文打分、擂台对比、改稿盲测和局部批注，核对偏好后再改稿"
+  default_prompt: "用 $shortlist 给这组原稿和改稿做离线盲测，揭晓后比较分差、逐条核对批注。"
+
