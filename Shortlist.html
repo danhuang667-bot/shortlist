@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; frame-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shortlist · 作品评审</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#202540;font:15px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--rule:#e1e4ee;--sub:#747b91;--blue:#424cd8;--ink:#222740;--shade:#f1f2fb}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid var(--rule);border-radius:9px;font-weight:530;font-size:14px;padding:9px 15px;display:inline-flex;gap:7px;align-items:center;justify-content:center;transition:background-color .16s,border-color .16s,transform .16s}button:hover:not(:disabled){border-color:#a4a9cf;background-color:var(--shade)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7789ff;outline-offset:2px}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}svg.down{transform:rotate(180deg)}[hidden]{display:none!important}.row,.rate,.head,.brand,.tools,.filters,nav,.progress,.bottom,.votes{display:flex;align-items:center;gap:10px}.row,.rate,.filters,.head,.bottom{justify-content:space-between}header{border-bottom:1px solid var(--rule);background:white}.head,main{width:min(91%,1344px);margin:auto}.head{height:77px}.brand{font-size:26px;font-weight:700;letter-spacing:-1.2px}.logo{width:35px;height:35px;stroke:none}nav{align-self:stretch;gap:32px;margin-left:4%}nav button,nav button:hover:not(:disabled){font-weight:600;font-size:15px;border:none;border-radius:0;background:transparent;color:var(--sub);padding-inline:4px;border-bottom:3px solid transparent;padding-top:12px}nav button.active{color:var(--blue);border-bottom-color:var(--blue)}.tools button{padding-inline:17px}.dark,.blue{background:var(--ink);color:white;border-color:transparent}.dark:hover:not(:disabled){background-color:#383d62}.blue{background:var(--blue)}.blue:hover:not(:disabled){background-color:#3239bb}
+.filters{padding:clamp(17px,3vh,32px) 0 19px}.collection{position:relative;display:flex;align-items:center;min-width:0}.collection select{font-size:clamp(18px,1.6vw,24px);letter-spacing:.2px;font-weight:650;appearance:none;background:none;padding:1px 32px 1px 0;border:0;max-width:100%}.collection option{font-size:16px}.collection svg{position:absolute;right:2px;pointer-events:none}.progress{font-size:14px;color:#5d647d;gap:14px}progress{width:130px;height:6px;appearance:none;border:none;border-radius:9px;background-color:#e2e5ef;overflow:hidden}progress::-webkit-progress-value{background-color:var(--blue);border-radius:10px}progress::-webkit-progress-bar{background-color:#e2e5ef}progress::-moz-progress-bar{background-color:var(--blue)}#todo,.link{font-size:13px;border:none;padding:3px 2px;color:var(--blue);background:none}.link{color:var(--sub)}.link svg{width:14px;height:14px}
+#single{display:grid;grid-template-columns:minmax(0,1fr) minmax(398px,35.5%);gap:clamp(18px,2.15vw,32px);margin-bottom:28px}.page,aside{display:flex;flex-direction:column;min-width:0}article,aside,#rank{background:#fff;border-radius:20px;border:1px solid var(--rule);box-shadow:0 5px 17px #20254c05}article{position:relative;display:flex;flex-direction:column;overflow:hidden;flex:1;min-height:460px}.picture{position:relative;flex:1;background-size:cover;background-position:center;min-height:225px}.picture:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0003,transparent 30%)}.count,.enlarge{position:absolute;top:20px;z-index:2;background:#121b2aad;backdrop-filter:blur(7px);color:white;border-radius:7px;padding:6px 12px;letter-spacing:.5px;font-size:14px;font-variant-numeric:tabular-nums}.count{left:20px}.enlarge{right:20px;border:0;padding:8px}.enlarge:hover:not(:disabled){background-color:#222740}.copy{padding:clamp(21px,2vw,34px) clamp(22px,2.4vw,42px) 30px}.copy h1{display:flex;align-items:center;gap:15px;font-size:clamp(26px,2.3vw,38px);line-height:1.24;margin:0 0 12px;letter-spacing:-.5px}.copy i{font-size:14px;color:#515bab;background:#f0f2fc;border-radius:6px;letter-spacing:0;font-weight:500;font-style:normal;padding:4px 11px}.copy p{font-size:clamp(17px,1.33vw,21px);line-height:1.7;margin:0}.copy .example{font-size:15px;color:#5d657f;padding:15px 0 0;margin-top:16px;border-top:1px solid var(--rule);line-height:1.75}.example b{margin-right:13px;color:#39415a;font-weight:600}.avatar,.photo{display:flex;flex:1;background:#e9edf5;align-items:center;justify-content:center;min-height:255px;overflow:hidden}.avatar .piece{height:100%;width:auto;aspect-ratio:1;max-height:clamp(340px,47vh,580px);max-width:100%;background-repeat:no-repeat}.photo img{display:block;max-height:50vh;max-width:100%;object-fit:contain}.navigator{padding-top:18px}.dim,small,#saveState{font-size:13px;color:var(--sub)}.navigator b{font-weight:570;font-size:14px}#strip{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:5px;margin-top:10px}#strip button{font-size:13px;border-radius:7px;padding:0;position:relative;background:white;color:#515977;min-height:34px}#strip button.marked{background:#e2e5ff;border-color:#ced3ff;color:#343ea6}#strip button.marked:after{position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:50%;background:currentColor;content:""}#strip button.active{background:var(--blue);border-color:var(--blue);color:white}#strip button:hover{border-color:var(--blue)}
+aside{padding:clamp(20px,2vw,32px)}aside b{font-size:16px}.rate{margin:8px 0 10px}.rate label{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-weight:500;color:var(--sub)}#score{width:3.2em;font-family:Arial,sans-serif;font-size:clamp(34px,3vw,48px);font-weight:600;line-height:1.28;color:var(--ink);letter-spacing:-1px;background:none;border:0;padding:0;font-variant-numeric:tabular-nums;appearance:textfield}#score::-webkit-outer-spin-button,#score::-webkit-inner-spin-button{appearance:none}#score::placeholder{color:#9298ad}.votes{gap:6px}.votes button{padding:9px 10px;white-space:nowrap;font-size:13px}.votes button[aria-pressed=true]:first-child{color:#066754;background:#dbf5ed;border-color:#78c6b9}.votes button[aria-pressed=true]:last-child{color:#a03733;background:#ffebe7;border-color:#ffaea8}
+#range{appearance:none;background:linear-gradient(90deg,var(--blue) var(--score),#e8ebf4 var(--score));height:7px;border-radius:6px;margin:11px 0;cursor:pointer;width:100%}#range::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;border:4px solid var(--blue);background:white;box-shadow:0 2px 6px #292dc544}#range::-moz-range-thumb{width:12px;height:12px;background:#fff;border:4px solid var(--blue);border-radius:50%}.scale{display:flex;justify-content:space-between;color:#737990;font-size:12px}.segment{border-top:1px solid var(--rule);padding-top:clamp(15px,2.35vh,27px);margin-top:clamp(15px,2.2vh,24px)}#tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.tier{background-color:var(--wash);border-color:var(--wash);font-size:14px;color:var(--color);padding:11px 0;font-weight:600}.tier[aria-pressed=true],.tier:hover:not(:disabled){border-color:var(--color);background-color:var(--color);color:white}#tags{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 14px}#tags button{padding:5px 12px;font-size:14px;font-weight:400;color:#535975;border-radius:17px}#tags button[aria-pressed=true]{color:#3541cb;background:#eef0ff;border-color:#9299ea}
+textarea{width:100%;padding:12px 14px;background:#f8f9fc;border:1px solid var(--rule);border-radius:9px;resize:vertical;font-size:14px;display:block}textarea::placeholder{color:#797f97}#saveState{margin-top:auto;padding:13px 0 16px;min-height:42px;font-size:12px}.bottom button{padding:13px 7px;font-size:15px;flex:1}.bottom .blue{flex:1.7}
+#rank{padding:20px 25px;margin-bottom:38px}#rank h2{font-size:17px;margin:0}#rank .row{padding-bottom:18px}#rank select{border:1px solid var(--rule);border-radius:7px;background:#fff;padding:5px 10px}.lane{display:flex;align-items:stretch;border-top:1px solid var(--rule);padding:12px 0;gap:15px}.lane>strong{display:grid;place-items:center;min-width:85px;text-align:center;color:var(--color);background-color:var(--wash);border-radius:8px}.slots{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:70px;flex:1}.lane.over{background:#f2f4ff}.chip{max-width:100%;padding:6px;font-size:13px;text-align:left}.chip .cover{display:grid;place-items:center;width:48px;height:48px;background-position:center;background-size:cover;border-radius:6px;background-color:#eff0f6;flex-shrink:0}.chip span{display:block;padding:0 5px 0 0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.chip small{display:block;padding-top:2px;font-weight:400}.ranking{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ranking button{justify-content:flex-start}.ranking button b{font-size:17px;width:40px;text-align:center}.ranking em{margin-left:auto;font-style:normal;color:var(--blue);font-size:18px;padding:0 10px}
+dialog{border:none;border-radius:16px;max-width:min(90vw,550px);width:500px;color:inherit;padding:24px}dialog::backdrop{background:#15193599;backdrop-filter:blur(5px)}dialog strong{font-size:20px}dialog .close{padding:6px;border:0}.modalText{font-size:14px;line-height:1.8;color:#515972}.choices{display:grid;gap:9px}.drop{padding:35px 15px;border:1px dashed #a9afde;background:#f7f8ff;border-radius:10px;width:100%;color:var(--blue);margin-top:16px}#notice{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:15px;color:white;background:#222742;padding:10px 19px;border-radius:10px;font-size:14px;box-shadow:0 4px 22px #0002;text-align:center}#notice:empty{display:none}
+.document{height:clamp(340px,55vh,770px);overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;padding:24px 36px;font-size:16px;line-height:1.75;flex:1}.document h2,.document h3,.document h4{margin:0;line-height:1.4}.dochead{padding:16px 23px;overflow-wrap:anywhere;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule)}.dochead .enlarge{position:static;color:black;background:#eef0f7;margin-left:8px}iframe{width:100%;border:0;flex:1;min-height:340px}dialog.full{width:95vw;max-width:1240px;height:94dvh;overflow:hidden;display:flex;flex-direction:column;gap:14px}dialog.full #inside{display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto}dialog.full .avatar .piece{max-height:80dvh}dialog.full img{max-height:78dvh}dialog.full .picture{background-size:contain;background-repeat:no-repeat;background-color:#eef0f8}dialog.full .picture:after{display:none}
+@media(max-width:1240px){.head,main{width:94%}#single{grid-template-columns:minmax(0,1fr) 390px}.rate label{gap:2px}.votes button{padding-inline:8px}#tags button{padding-inline:10px}#strip{--cols:10!important;grid-template-columns:repeat(min(var(--count),10),1fr)}}
+@media(max-height:800px) and (min-width:831px){.head{height:60px}.filters{padding:12px 0}aside{padding:19px 22px}.segment{padding-top:12px;margin-top:12px}#tiers{margin-top:10px}#tags{margin:10px 0}#tags button{padding-block:4px}#note{height:68px}.rate{margin:4px 0}#saveState{padding:8px 0;min-height:31px}.bottom button{padding:10px 7px}.copy{padding:17px 24px}.picture{min-height:179px}.navigator{padding-top:10px}.copy .example{margin-top:10px;padding-top:10px}}
+@media(max-width:960px){nav{gap:14px;margin:0}#single{gap:12px;grid-template-columns:minmax(0,1fr) 367px}aside{padding:17px}.votes svg{width:15px}.head,main{width:96%}.rate label span{font-size:13px}.brand{font-size:22px}}
+@media(max-width:830px){.head{flex-wrap:wrap;height:auto;gap:5px;padding-top:12px}nav{order:3;width:100%;gap:22px;justify-content:center}.tools button{padding:6px 9px}.head,main{width:93%}#single{display:flex;flex-direction:column}.filters{padding:12px 0}.progress{font-size:12px;gap:6px}.progress progress{display:none}.collection select{font-size:16px;padding-right:21px}.dim{display:none}article{min-height:0;flex:auto}.picture{min-height:clamp(145px,37vw,240px)}.copy{padding:16px 18px 19px}.copy h1{font-size:23px;margin-bottom:7px}.copy p{font-size:16px}.copy .example{font-size:14px;padding-top:9px;margin-top:9px}.navigator{padding:9px 0 0}#strip{margin-top:6px}.segment{margin-top:12px;padding-top:12px}.bottom{position:sticky;bottom:0;background:white;padding:8px 0}.ranking{grid-template-columns:1fr}.lane>strong{min-width:57px}#rank{padding:14px}.lane{gap:9px}.avatar .piece{width:100%;max-width:min(100%,355px)}.avatar{min-height:0}#todo{font-size:12px}.rate{gap:3px}#score{font-size:30px;width:3.1em}.votes button{padding:7px}.count,.enlarge{top:10px}.count{left:12px}.enlarge{right:12px}}
+@media(max-width:395px){.tools{gap:5px}.tools button{font-size:12px}.tools svg{width:15px}.votes button{padding:7px 6px;font-size:12px}.brand{font-size:20px;gap:4px}#todo{display:none}#score{font-size:27px}.rate label span{font-size:11px}.heading{font-size:15px}.tier{font-size:13px}.collection select{font-size:15px}.votes{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (min-width:620px) and (max-height:520px) and (orientation:landscape){
+ .head,main{width:97%}.head{height:44px;padding:0;flex-wrap:nowrap}.brand{font-size:18px;gap:5px}.logo{width:25px;height:25px}.tools,.tools button{gap:5px}.tools button{padding:4px 7px;font-size:12px}.tools svg{width:14px}nav{order:0;width:auto;gap:12px}nav button,nav button:hover:not(:disabled){padding:4px 2px 1px;font-size:13px;gap:4px}nav svg{width:14px}.filters{padding:5px 0}.collection select{font-size:15px}.progress{font-size:12px}.progress progress{display:block;width:66px}
+ #single{display:grid;grid-template-columns:minmax(0,1fr) min(44%,405px);height:calc(100dvh - 87px);gap:12px;margin-bottom:0;min-height:263px}.page,aside{min-height:0}article{min-height:0;border-radius:12px;flex:1}aside{border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto minmax(40px,1fr) auto;gap:0;overflow:auto}aside b{font-size:13px}.link,.row small{font-size:12px}.rate{margin:0}.rate label span{font-size:11px}.votes{gap:5px}.votes button{padding:5px 7px;font-size:12px;gap:4px}.votes svg{width:14px;height:14px}#score{font-size:25px;width:3.15em}#range{height:5px;margin:10px 0 5px}.scale{font-size:10px}.segment{padding:4px 0 0;margin:4px 0 0}#tiers{margin:4px 0;gap:4px}.tier{padding:5px 0;font-size:12px;border-radius:6px}
+ #saveState,.reason .row,.navigator .row{display:none}.reason{overflow:auto;padding-top:1px}#tags{gap:4px;margin:5px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#tags button{border-radius:6px;padding:2px;font-size:12px}#note{font-size:12px;padding:5px 8px;min-height:32px;height:34px}.bottom{position:static;padding:4px 0 0}.bottom button{font-size:13px;padding:7px 0}
+ .picture,.avatar,.photo{min-height:75px}.avatar .piece{width:auto;height:100%;max-height:100%}.photo img{max-height:99%}.navigator{padding-top:6px}#strip{margin:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}#strip button{flex:1 0 28px;min-height:26px;font-size:12px}
+ .count,.enlarge{top:7px;padding:3px 7px;line-height:1.4;font-size:12px}.count{left:7px}.enlarge{right:7px}
+ .copy{padding:8px 14px 10px}.copy h1{font-size:19px;gap:10px;margin:0 0 4px}.copy i{font-size:11px;padding:1px 6px}.copy p{font-size:14px;line-height:1.5}.copy .example{font-size:12px;line-height:1.5;padding-top:5px;margin-top:6px}.dochead{padding:6px 12px}.document,iframe{height:100%;min-height:0}.document{padding:7px 14px}.dochead .enlarge{padding:4px}
+}
+@media (min-width:620px) and (max-height:422px) and (orientation:landscape){
+ #single{height:calc(100dvh - 81px);min-height:238px}.head{height:40px}aside{padding:5px 9px;grid-template-rows:auto auto auto auto minmax(42px,1fr) auto}.scale,.segment:not(.reason) .row,.progress progress{display:none}.votes button{padding:4px 5px}#tags button{font-size:11px}.link{font-size:11px;padding:0}.tier{font-size:11px}#range{margin:9px 0}.segment{padding:0;margin-top:3px}.reason{min-height:44px}.bottom button{padding:5px 0}.bottom{padding-top:2px}.copy .example{margin-top:4px}
+}
+
+html{scrollbar-gutter:stable}
+main{padding-bottom:10px}
+button{font-weight:550}
+#tools2{margin-right:auto;padding-left:12px}
+.annotate,.pickMedia [aria-pressed=true]{background:#e8eaff;color:var(--blue);border:1px solid #d8dcff;padding:7px 14px}
+.inline{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.blank,.memo,.stats,.finalBoard,.contestant{background:white;border:1px solid var(--rule);border-radius:20px;box-shadow:0 5px 22px #1a286005}
+.blank{margin:7vh auto;text-align:center;max-width:820px;border:2px dashed #cfd4eb;padding:clamp(40px,10vh,112px) 24px}
+.blank h1{font-size:clamp(23px,3vw,36px);margin:12px 0 0}
+.blank p{color:#515972;margin:12px auto 22px}
+.blank>span{display:inline-flex;background:#eef0ff;color:var(--blue);padding:15px;border-radius:20px}
+.blank>span svg{width:34px;height:34px}
+#duels{margin:0 auto 25px;max-width:1170px}
+#duels:not([hidden]){animation:enter .25s ease-out}
+.filters:has(+#single[hidden]~#duels:not([hidden])){max-width:1170px;margin:auto}
+.arenaHead{border-top:1px solid var(--rule);padding:15px 0}
+.arenaHead b{font-size:18px}
+.arenaHead small{margin-left:17px}
+.arenaHead button{padding:7px 13px}
+.arenaHead svg{width:16px}
+.compareBar{height:4px;border-radius:2px;overflow:hidden;margin-bottom:18px;background:#e1e4f1}
+.compareBar i{display:block;background:#5963ef;height:100%}
+.pair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,46px)}
+.pair>em{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);background:#242945;color:white;display:grid;place-items:center;font:italic 800 17px/1 Arial,sans-serif;border-radius:50%;height:56px;width:56px;border:5px solid #f5f6fa;letter-spacing:-1px}
+.contestant{overflow:hidden;position:relative;display:flex;flex-direction:column;min-width:0}
+.contestant:hover{border-color:#b5b9ed}
+.expandDuel,.letter{position:absolute;top:17px;width:34px;height:34px;display:grid;place-items:center;z-index:2;border-radius:9px}
+.expandDuel{right:17px;background:#fffefbe3;padding:0;border:none;box-shadow:0 2px 8px #25274c11}
+.letter{left:17px;background:#212640ed;font:650 17px/1 Arial;color:#fff}
+.arenaArt{height:clamp(210px,34vh,410px);background:#e9edf4;display:grid;place-items:center}
+.arenaArt i,.place i,#roster i,.proof i{display:block;background-size:cover;background-position:center;background-repeat:no-repeat}
+.arenaArt i{width:100%;height:100%}
+.arenaArt.portrait,.arenaArt.external{display:flex;justify-content:center;height:clamp(250px,44vh,545px)}
+.portrait i{width:auto;aspect-ratio:1;max-width:100%;height:auto;max-height:100%;flex:1;max-width:min(100%,clamp(250px,44vh,545px))}
+.external i{background-size:contain}
+.readDuel,.contestant iframe{display:block;padding:58px 24px 18px;white-space:pre-wrap;min-height:120px;height:clamp(225px,43vh,500px);overflow:auto;overflow-wrap:anywhere;font-size:16px;line-height:1.85;background:#fafbfe;flex:none;border-bottom:1px solid var(--rule)}
+.arenaText{padding:clamp(16px,2.5vh,30px) clamp(20px,2vw,33px) 20px;flex:1;overflow-wrap:anywhere}
+.arenaText h2{font-size:clamp(23px,2vw,30px);line-height:1.22;margin:0}
+.arenaText p{font-size:clamp(16px,1.24vw,19px);line-height:1.72;margin:10px 0}
+.arenaText small{display:block;color:#616982;font-size:14px;line-height:1.7}
+.voteDuel{margin:0 clamp(19px,2vw,32px) 22px;background:#424cd8;color:white;border:0;padding:12px;font-size:16px;position:relative;border-radius:11px}
+.voteDuel:hover:not(:disabled){background:#303bbd}
+kbd{border-radius:5px;font:600 12px/21px 'Segoe UI',sans-serif;min-width:22px;color:inherit;display:inline-block;background:#ffffff20;border:1px solid #ffffff69}
+.arenaFoot{display:flex;justify-content:center;margin:16px 0 5px}
+.arenaFoot button{color:#404765;padding:8px 25px}
+.arenaFoot kbd{border-color:#dfe0ed;background:#f7f8fb}
+.statusLine .link{color:var(--blue)}
+.finalBoard{margin:15px auto;padding:25px min(5vw,54px);max-width:740px}
+.finalBoard h2{margin:0}
+.finalBoard p{color:var(--sub);margin:6px 0 18px}
+.finalBoard .inline{margin-top:18px;justify-content:space-between}
+.places,#roster{display:grid;gap:7px}
+.place{align-items:center;font-size:16px;justify-content:start;gap:15px;text-align:left;overflow-wrap:anywhere}
+.place:first-child{color:var(--blue);background-color:#f1f3ff}
+.place b{font-size:17px;width:30px;font-variant-numeric:tabular-nums}
+.place i,#roster i{height:43px;width:43px;flex-shrink:0;border-radius:6px}
+.place small{margin-left:auto;white-space:nowrap}
+.poolTools{margin:12px 0;justify-content:start;flex-wrap:wrap}
+.poolTools button{padding:6px 10px}
+#roster{max-height:46vh;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+#roster label{display:flex;gap:7px;align-items:center;cursor:pointer;overflow-wrap:anywhere;padding:6px;border-radius:9px;border:1px solid var(--rule);font-size:14px}
+#roster label:has(:checked){border-color:#bfc4f1;background:#f2f4ff}
+#roster input{accent-color:var(--blue);min-width:16px;height:16px}
+#marks{width:min(1160px,96vw);max-width:96vw;max-height:95dvh}
+.markGrid,.insightCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,32%);gap:23px;margin-top:18px}
+.markGrid{height:min(71dvh,740px)}
+.markLeft,.markRight{min-height:0;min-width:0}
+.markLeft{display:flex;flex-direction:column;gap:12px}
+.markRight{overflow:auto;padding:6px 8px 8px 3px}
+.markRight .inline{margin-top:12px}
+.markRight button{padding:7px 11px}
+#pinDelete{color:#b93a34}
+#markHint{min-height:3.6em;max-height:112px;overflow:auto;margin:8px 0;overflow-wrap:anywhere}
+#workPad{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#eff1f7;border-radius:12px}
+#canvas2{position:relative;touch-action:none;cursor:crosshair;user-select:none;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.pinRect{display:block;position:absolute;box-shadow:0 0 0 1.5px white;border:2px solid var(--blue);border-radius:5px;background:#4855ff18;pointer-events:none}
+.pinRect b{position:absolute;top:-1px;left:-1px;font:600 12px/20px Arial;min-width:20px;text-align:center;border-radius:4px;background:var(--blue);color:white}
+.pinRect.current{border-color:#df4836;background:#f44c2f18}
+.pinRect.current b{background:#df4836}
+#quoteSource{width:100%;height:100%;padding:23px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font:17px/1.95 "Microsoft YaHei UI",sans-serif;user-select:text}
+#quoteSource::selection{background:#c7ceff}
+#quoteSource mark{color:#633d13;background:#ffe3a3}
+#pins{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+#pins button,.pinSummary button[data-revisit]{display:block;font-size:14px;text-align:left;width:100%;margin-top:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+#pins small,.pinSummary button small{display:block;color:var(--blue);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pins button[aria-pressed=true]{background:#f3f4ff;border-color:#b7bceb}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);padding:21px 0}
+.stats>div{padding-left:clamp(16px,2.4vw,36px);border-left:1px solid var(--rule)}
+.stats>div:first-child{border:0;color:var(--blue)}
+.stats b{display:block;font:600 clamp(22px,2.1vw,32px)/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:-.55px}
+.insightCols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.memo{margin-bottom:18px;padding:clamp(20px,2vw,32px);overflow-wrap:anywhere}
+.memo h2,.memo h3{margin:0;font-size:20px}
+.memo h3{margin:16px 0 10px;font-size:15px}
+.memo p{line-height:1.82;white-space:pre-line}
+.memo .caveat{font-size:14px;color:#606883}
+.proof{font-size:14px;display:flex;justify-content:start;text-align:left;padding:6px 9px 6px 6px;max-width:100%;gap:9px}
+.proof i{width:42px;height:42px;border-radius:5px;flex-shrink:0}
+.proof small{display:block;font-size:12px;font-weight:400}
+.beforeAfter{display:grid;grid-template-columns:1fr 1fr;gap:9px;line-height:1.8}
+.beforeAfter div{background:#f5f6f9;border-radius:11px;padding:14px 17px;white-space:pre-line}
+.beforeAfter div+div{background:#eff1ff;color:#283884}
+.beforeAfter small{display:block;margin-bottom:4px;color:inherit;font-weight:650}
+#draftText{margin-top:16px;font-size:15px;line-height:1.75}
+#draftStatus{font-size:13px;color:var(--blue)}
+.pinSummary{margin-top:13px}
+.pinSummary>div>p{margin:8px 0 0}
+@media(max-width:1080px){nav{margin:0;gap:14px}.tools button{padding-inline:10px}nav svg{display:none}.head{gap:3px}.head .tools{gap:7px}}
+@media(max-width:900px){.insightCols{grid-template-columns:minmax(0,1fr);gap:0}.memo{margin-bottom:12px}.arenaArt{height:25vw}.arenaArt.portrait{height:min(43vw,44vh)}.arenaText p{font-size:15px}.markGrid{grid-template-columns:minmax(0,1fr) 255px;gap:15px}.markRight button{padding:6px 9px}.markRight .inline{gap:5px}}
+@media(max-width:830px){.filters{flex-wrap:wrap;gap:6px}#tools2{margin:0;padding:0}.annotate{font-size:12px;padding:6px 9px}.progress{margin-left:auto}.collection{flex:1 1 auto;max-width:100%}.head nav{justify-content:space-between;gap:6px}nav button,nav button:hover:not(:disabled){font-size:14px}.head{row-gap:4px}.stats{padding:12px 0}.stats>div{padding-left:10px}.stats b{font-size:19px}.stats small{font-size:12px}.arenaHead{padding:10px 0}.arenaHead small{display:block;margin-left:0}.arenaHead b{font-size:16px}.arenaHead button{font-size:12px;padding:6px 8px}.arenaText{padding:15px}.voteDuel{margin:0 12px 14px;font-size:14px;padding:10px 2px}}
+@media(max-width:619px){
+ .progress{width:100%;justify-content:space-between}.filters>.collection{max-width:100%}.filters:has(#tools2:not([hidden])) .collection{max-width:calc(100% - 125px)}
+ .head nav{padding-top:2px}.markGrid{display:flex;flex-direction:column;height:auto}.markRight{overflow:visible}.markLeft{height:38dvh;min-height:255px}.markRight textarea{height:74px}#markHint{min-height:0}#marks{padding:16px}.pickMedia button{padding:4px 8px}
+ .inline{gap:5px}.stats>div{padding-left:6px}.stats b{font-size:16px}.stats small{font-size:11px}.stats{border-radius:12px;grid-template-columns:1.2fr repeat(4,1fr)}.memo{border-radius:14px;padding:15px}.memo h2{font-size:17px}.memo p{font-size:14px}.beforeAfter{grid-template-columns:1fr}
+ .pair{gap:9px}.pair>em{display:none}.contestant{border-radius:12px}.arenaArt{height:32vw}.arenaArt.portrait{height:44vw}.arenaArt.external{height:40vw}.arenaText{padding:12px}.arenaText h2{font-size:18px}.arenaText small,.arenaHead small{font-size:12px}.arenaText p{font-size:14px;margin:6px 0}.letter,.expandDuel{width:24px;height:24px;font-size:12px;border-radius:6px;top:6px}.letter{left:6px}.expandDuel{right:6px}.expandDuel svg{width:13px}.readDuel,.contestant iframe{font-size:13px;padding:34px 9px 10px}.compareBar{margin-bottom:10px}.statusLine{flex-flow:column-reverse;align-items:start;gap:6px}.arenaFoot{margin:11px 0 7px}kbd{display:none}.poolTools button{font-size:12px;padding:5px}#roster{grid-template-columns:1fr}#roster label{padding:3px}.place{font-size:14px;gap:9px}.place i{height:35px;width:35px}.place b{width:24px}.chip{white-space:normal}.slots{min-width:0}.board{min-width:0}.ranking{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:620px) and (max-height:520px) and (orientation:landscape){
+ nav{gap:9px}.tools button{padding-inline:5px}.head nav button{font-size:12px}.head .tools{gap:5px}.annotate{padding:4px 8px;font-size:12px}
+ .arenaHead{padding:4px 0}.arenaHead small{display:inline;margin-left:11px}.arenaHead button{padding:4px 8px}.compareBar{height:2px;margin-bottom:7px}.arenaArt,.arenaArt.portrait,.arenaArt.external{height:30dvh;min-height:88px}.portrait i{max-width:30dvh}.arenaText{padding:8px 14px}.arenaText h2{font-size:18px}.arenaText p{font-size:13px;margin:3px 0}.arenaText small{font-size:12px}.voteDuel{margin:0 12px 10px;padding:6px}.arenaFoot{margin:7px 0}.arenaFoot button{padding:5px 10px}.pair>em{height:40px;width:40px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}}
+
+nav{gap:clamp(10px,1.6vw,28px);margin-left:0}
+.inspectArea{display:flex;align-items:center;justify-content:center;flex:1;background:#f2f4f9}
+.inspectFrame{position:relative;max-width:100%;line-height:0}
+.inspectFrame img{max-width:100%;max-height:60vh}
+.inspectFrame i{display:block;width:min(38vw,60vh);aspect-ratio:1}
+.bQuestion [data-inspect]{display:block;color:#424cd8}
+#blind{max-width:1160px;margin:0 auto 28px}
+body.blindActive nav,body.blindActive .tools,body.blindActive .filters{display:none}
+body.blindActive .head:after{content:"匿名评审　 /　 BLIND REVIEW";color:#717991;font-size:12px;letter-spacing:1px}
+.blindActive main{padding-top:clamp(14px,3.4vh,40px)}
+.blindHeader,.blindSetup,.bLayout,.bHistory,.bRow,.bSide,.bQuestion,.bSteps,.bScore,.bStamp,#blindChoices label{display:flex;align-items:center;gap:14px}
+.blindHeader,.bHistory{justify-content:space-between;margin-bottom:17px}
+.blindHeader span{margin-right:auto;font-size:14px;color:#67708c}
+.bStamp{color:var(--blue);font-size:14px;font-weight:650;gap:7px;letter-spacing:.7px}
+.blindSetup,.bLayout,.bSide{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.blindSetup,.bResult,.bCheck,.bSide section,.bJudge,.bPreview{background:white;box-shadow:0 7px 22px #20254c05;border-radius:20px;border:1px solid var(--rule);overflow:hidden}
+.blindSetup,.bJudge,.bResult,.bCheck{padding:clamp(18px,2.5vw,38px)}
+.blindSetup{gap:clamp(28px,6vw,80px)}
+.blindSetup h2,.bResult h2{font-size:clamp(24px,2.4vw,36px);line-height:1.4;margin:12px 0 9px;overflow-wrap:anywhere}
+.blindSetup p,.bSub{font-size:14px;color:#666f89;line-height:1.8}
+.blindSetup label,.bJudge label{display:block;margin:18px 0 8px;font-weight:600;font-size:14px}
+#blind select{max-width:100%;padding:9px 13px;border:1px solid var(--rule);border-radius:9px;background:#f9fafe}
+.blindSetup select{width:100%}
+#blindInherited,.bRow small,.bQuestion small{display:block;margin-top:5px;font-weight:400}
+#blindChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:49vh;overflow:auto}
+#blindChoices label{border:1px solid var(--rule);border-radius:12px;padding:9px 9px;cursor:pointer;margin:0;gap:9px;overflow-wrap:anywhere;font-size:14px;min-height:50px}
+#blindChoices label:has(:checked),.bRow[aria-pressed=true],.bQuestion button[aria-pressed=true]{background:#f0f2ff;border-color:#a7afff;color:#3540b5}
+#blindChoices i{display:block;flex:none;width:44px;height:44px;background-size:cover;background-position:center;border-radius:7px}
+#blindChoices input{accent-color:var(--blue);flex:none;width:15px;height:15px}
+#startBlind{padding:12px;width:100%}
+#blindErr{color:#b94437}
+.bLayout{grid-template-columns:minmax(0,1fr) minmax(340px,34%)}
+.bPreview,.bJudge,.bSide section{display:flex;flex-direction:column;min-width:0}
+.bPreview>.row,.bSide h3{padding:15px 22px;margin:0;border-bottom:1px solid var(--rule);font-size:16px;overflow-wrap:anywhere}
+.bContent{flex:1;display:flex;flex-direction:column;min-height:0}
+.bContent iframe,.bDoc{height:clamp(340px,61vh,780px);min-height:0;flex:auto}
+.bDoc{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;padding:25px;font-size:17px;line-height:1.8}
+.blindImage{flex:1;min-height:clamp(210px,36vh,550px);background:#f3f5fa;display:flex;align-items:center;justify-content:center;position:relative}
+.blindImage i{position:absolute;inset:0;display:block;background-size:contain;background-position:center;background-repeat:no-repeat}
+.blindImage.tile{min-height:min(58vh,500px,53vw)}
+.blindImage.tile i{max-width:100%;max-height:100%;aspect-ratio:1;inset:auto;width:min(58vh,500px,53vw)}
+.bWords{padding:clamp(21px,3vw,40px);overflow-wrap:anywhere;white-space:pre-line}
+.bWords p{margin:0;line-height:1.75;font-size:clamp(19px,1.65vw,26px);font-weight:540}
+.bWords div{font-size:16px;color:#65708d;margin-top:15px;padding-top:15px;border-top:1px solid var(--rule);line-height:1.75}
+.bWords:only-child{flex:1;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,#f3f5ff,transparent 65%);padding:clamp(26px,4vw,68px)}
+.bFull .blindImage{min-height:50dvh}
+.bFull .blindImage.tile i{width:min(72vh,80vw)}
+.bFull .blindImage.tile{min-height:min(72vh,80vw)}
+.bJudge{padding:clamp(19px,2.2vw,34px)}
+.bSteps{gap:7px;flex-wrap:wrap;max-height:124px;overflow:auto;padding:1px}
+.bSteps button{font-size:14px;position:relative;padding:8px;width:40px;line-height:22px}
+.bSteps .scored{color:var(--blue);background:#f1f3ff}
+.bSteps .scored:after{content:"";position:absolute;right:4px;top:4px;height:5px;width:5px;background:currentColor;border-radius:50%}
+.bSteps button[aria-current=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.bJudge h2{font-size:19px;margin:26px 0 4px}
+.bScore{align-items:baseline;color:var(--sub);gap:7px}
+#blindNumber{font:600 clamp(38px,3.7vw,52px)/1.4 Arial,sans-serif;letter-spacing:-1px;width:3.2em;border:none;color:var(--ink);appearance:textfield;padding:0}
+#blindNumber::-webkit-inner-spin-button,#blindNumber::-webkit-outer-spin-button{appearance:none}
+#blindRange{width:100%;margin:10px 0 7px;accent-color:var(--blue);cursor:pointer}
+.bJudge .bottom{margin-top:auto}
+.bJudge .bSub{font-size:13px}
+.bHistory select{min-width:0}
+.bHistory button{white-space:nowrap}
+.bBoard{display:grid;gap:8px;margin-top:20px}
+.bRow{display:grid;grid-template-columns:30px 33px minmax(0,1fr) 74px 76px;align-items:center;text-align:left;font-size:16px;padding:13px 20px;width:100%;font-variant-numeric:tabular-nums}
+.bRow:disabled{opacity:1;background:#f6f7fb}
+.bName,.bQuestion{overflow-wrap:anywhere}
+.bVersion{display:grid;place-items:center;aspect-ratio:1;background:#e9eaf6;color:#525b87;font-size:14px;border-radius:8px}
+.bRow em,.bRow>b:last-of-type{text-align:right;font-style:normal;font-weight:630}
+.bRow em{font-size:14px;color:#757f9c}
+.bRow .plus{color:#138564}.bRow .minus{color:#b53d42}
+.bSide,.bCheck{margin-top:20px}
+.bSide .bWords{padding:22px}
+.bSide .bWords p{font-size:18px}
+.bSide .blindImage.tile{min-height:min(38vh,36vw)}
+.bSide .blindImage.tile i{width:min(38vh,36vw)}
+.bCheck h3{margin:0 0 12px}
+.bQuestion{padding:14px 0;border-top:1px solid var(--rule);justify-content:space-between}
+.bQuestion .inline{flex-shrink:0}
+@media(max-width:1140px){nav svg{display:none}nav{gap:12px}.head .tools button{padding-inline:10px}}
+@media(max-width:970px){nav{gap:7px}nav button,nav button:hover:not(:disabled){font-size:13px}.head .tools svg{display:none}#blindChoices{grid-template-columns:minmax(0,1fr)}.bLayout{grid-template-columns:minmax(0,1fr) 318px;gap:15px}}
+@media(max-width:719px){
+ .head nav{gap:1px}.head nav button,.head nav button:hover:not(:disabled){font-size:clamp(11px,3.4vw,14px);padding-inline:2px}
+ .bLayout,.blindSetup,.bSide{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bLayout .blindImage{min-height:32vh}.bLayout .blindImage.tile{min-height:min(84vw,41vh)}.bLayout .blindImage.tile i{width:min(84vw,41vh)}
+ .bContent iframe,.bDoc{height:39vh}.bWords p{font-size:18px}.bWords div{font-size:14px}.bWords:only-child{padding:24px}
+ .bPreview>.row,.bSide h3{padding:10px 16px}.bJudge h2{font-size:16px;margin:13px 0 0}.bJudge label{margin-top:9px}
+ .bJudge textarea{height:65px}.bJudge .bottom{position:static;gap:8px;padding-bottom:0}
+ .blindHeader{margin-bottom:11px;gap:7px}.blindHeader span,.blindHeader button,.bStamp{font-size:12px}
+ body.blindActive .head{padding-bottom:12px}body.blindActive .head:after{font-size:10px;letter-spacing:0}
+ .bResult{padding:14px}.bResult>.row,.bQuestion{align-items:start;flex-direction:column}
+ .bRow{padding:9px 7px;grid-template-columns:20px 22px minmax(0,1fr) 43px 53px;font-size:13px;gap:6px}.bRow em,.bRow small{font-size:12px}
+ .bQuestion button{padding:7px 10px;font-size:13px}
+ .bSide .blindImage.tile{min-height:64vw}.bSide .blindImage.tile i{width:64vw}
+}
+@media(min-width:620px) and (max-height:520px) and (orientation:landscape){
+ .head nav{gap:6px}.head nav button,.head nav button:hover:not(:disabled){font-size:11px;padding-inline:1px}
+ .bLayout{grid-template-columns:minmax(0,1fr) 285px;gap:10px}
+ .bJudge{padding:10px 12px}.bSteps button{width:28px;padding:2px}.bJudge h2{font-size:14px;margin:7px 0 0}
+ .blindActive main{padding-top:6px}.blindHeader{margin-bottom:5px}.bJudge .bSub,.bJudge .scale{display:none}
+ .bJudge label{margin:5px 0;font-size:12px}.bJudge textarea{height:46px;padding:6px 10px}.bJudge .bottom{padding:6px 0 0}.bJudge .bottom button{padding:6px}
+ #blindNumber{font-size:25px}.bWords p{font-size:15px}.bWords,.bWords:only-child{padding:15px}.bPreview>.row{padding:6px 13px}
+ .bContent iframe,.bDoc{height:44vh}.blindImage{min-height:94px}
+}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M7 10H3v11h4zm0 0c3-2 5-5 5-8 4-.5 4.1 3.8 3 6h4q3 0 2 4l-1.4 6q-.5 2.8-3 2.8H7z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="load" viewBox="0 0 24 24"><path d="M4 20h16a1 1 0 0 0 1-1V8.5A1.5 1.5 0 0 0 19.5 7H12L9 4H4Q3 4 3 5v14q0 1 1 1zM12 10v7m-3.5-3.5h7"/></symbol>
+<symbol id="board" viewBox="0 0 24 24"><path d="M4 20v-8h4v8zm6 0V4h4v16zm6 0V9h4v11z"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="duel" viewBox="0 0 24 24"><path d="M12 3v18M3 6h5v12H3zM16 6h5v12h-5z"/></symbol>
+<symbol id="insight" viewBox="0 0 24 24"><path d="m12 3 1.9 6.1L20 11l-6.1 2L12 19l-2-6-6-2 6-1.9zM19 16v6m-3-3h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M4 10V5q0-1 1-1h5m4 0h5q1 0 1 1v5m0 4v5q0 1-1 1h-5m-4 0H5q-1 0-1-1v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="blind-eye" viewBox="0 0 24 24"><path d="M3 4l18 16M9 5c5-2 10 2 13 7a17 17 0 0 1-3 4M6 7a17 17 0 0 0-4 5c4 6 9 9 15 6M10 10a3 3 0 0 0 4 4"/></symbol>
+</defs></svg>
+<header><div class="head">
+<div class="brand"><svg viewBox="0 0 40 40" class="logo"><path fill="#333ed3" d="M5 6Q6 3 10 3H28L14 17H2z"/><path fill="#697af9" d="M14 17 28 3l10 5-14 15z"/><path fill="#333ed3" d="M38 8 34 31q-.6 4-5 4H9z"/><path fill="#98acff" d="m2 17 12 0 6 6L9 35z"/></svg>Shortlist</div>
+<nav><button data-tab="single"><svg><use href="#tiles"/></svg>逐项评审</button><button data-tab="duel"><svg><use href="#duel"/></svg>擂台</button><button data-tab="blind"><svg><use href="#blind-eye"/></svg>改稿盲测</button><button data-tab="rank"><svg><use href="#board"/></svg>排行榜</button><button data-tab="insights"><svg><use href="#insight"/></svg>偏好总结</button></nav>
+<div class="tools"><button data-act="load"><svg><use href="#load"/></svg>导入</button><button data-act="report" class="dark"><svg><use href="#save"/></svg>导出反馈</button></div></div></header>
+<main>
+ <div class="filters">
+  <div class="collection"><select id="group" aria-label="选择评审组"></select><svg><use href="#arrow"/></svg></div>
+  <div id="tools2"></div><div class="progress"><span id="total"></span><progress id="prog" value="0" max="20"></progress><button id="todo" data-act="todo">下一项待评</button></div>
+ </div>
+ <div id="single">
+ <div class="page">
+  <article id="view"></article>
+  <section class="navigator" aria-label="本组候选"><div class="row"><b id="serial"></b><span class="dim" id="hint">← → 切换</span></div><div id="strip"></div></section>
+ </div>
+ <aside>
+ <div class="row first"><b>我的评分</b><button data-act="clear" class="link"><svg><use href="#undo"/></svg>清空本项</button></div>
+ <div class="rate"><label><input type="number" min="0" max="100" step="0.01" placeholder="—" id="score" aria-label="评分，0 至 100，最多两位小数" inputmode="decimal"><span>/ 100</span></label>
+ <div class="votes"><button data-vote="up"><svg><use href="#up"/></svg>很不错</button><button data-vote="down"><svg class="down"><use href="#up"/></svg>不太行</button></div></div>
+ <input type="range" min="0" max="100" step=".01" value="0" id="range" aria-label="拖动打分"><div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+ <div class="segment"><div class="row"><b>从夯到拉</b><small>可单独评档</small></div><div id="tiers"></div></div>
+ <div class="segment reason"><div class="row"><b>说说原因</b><small>选填 · 可多选</small></div><div id="tags"></div>
+ <textarea rows="3" id="note" placeholder="哪一点值得留？哪里想改？" aria-label="补充意见" maxlength="1200"></textarea></div>
+ <div id="saveState" role="status"></div>
+ <div class="bottom"><button data-act="prev"><svg class="down"><use href="#next"/></svg>上一项</button><button data-act="next" class="blue">下一项<svg><use href="#next"/></svg></button></div>
+ </aside>
+ </div>
+ <section id="rank" hidden></section>
+<section id="blind" hidden></section><section id="duels" hidden></section><section id="insights" hidden></section><section id="empty" hidden></section>
+</main>
+<dialog id="marks" aria-label="局部批注"></dialog>
+<input id="files" type="file" hidden multiple accept=".json,.md,.markdown,.txt,.html,.htm,.png,.jpg,.jpeg,.webp,.avif,.gif,.bmp">
+<dialog id="pop" aria-label="操作"><div class="row"><strong id="popTitle"></strong><button class="close" data-act="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div><div id="inside"></div></dialog>
+<div id="notice" role="status"></div>
+<script id="data" type="application/json">{"items":[{"id":"A01","name":"最初版本","set":"A","kind":"候选","effect":"我在一家二十四小时营业的书店值夜班。有一天凌晨，店里来了一位奇怪的顾客。他还了一本我们从来没有卖过的书。","example":"我翻开扉页，发现上面写着我的名字。","file":true,"type":"txt","text":"最初版本\n\n我在一家二十四小时营业的书店值夜班。有一天凌晨，店里来了一位奇怪的顾客。他还了一本我们从来没有卖过的书。\n\n我翻开扉页，发现上面写着我的名字。"},{"id":"A02","name":"改稿 · 从对话开始","set":"A","kind":"候选","effect":"“还书。”\n“先生，我们这儿只卖书。”\n“我知道。你明天借给我的。”","example":"凌晨三点，收银台的灯闪了一下。我在借书卡上认出了自己的笔迹。","file":true,"type":"txt","text":"改稿 · 从对话开始\n\n“还书。”\n“先生，我们这儿只卖书。”\n“我知道。你明天借给我的。”\n\n凌晨三点，收银台的灯闪了一下。我在借书卡上认出了自己的笔迹。"},{"id":"A03","name":"改稿 · 先给线索","set":"A","kind":"候选","effect":"那本书在柜台上躺了整整一夜。封皮是湿的，书页却很干，只有最后一行字还在洇开。","example":"字是我写的。可今天下班以前，我连这家书店的门都没进过。","file":true,"type":"txt","text":"改稿 · 先给线索\n\n那本书在柜台上躺了整整一夜。封皮是湿的，书页却很干，只有最后一行字还在洇开。\n\n字是我写的。可今天下班以前，我连这家书店的门都没进过。"},{"id":"A04","name":"改稿 · 从日常开始","set":"A","kind":"候选","effect":"夜班有三件事。点钱，关掉后门的灯，把顾客看乱的书放回去。","example":"今晚多了一件。我要弄清楚，谁把我丢了十年的日记摆在了畅销榜第一排。","file":true,"type":"txt","text":"改稿 · 从日常开始\n\n夜班有三件事。点钱，关掉后门的灯，把顾客看乱的书放回去。\n\n今晚多了一件。我要弄清楚，谁把我丢了十年的日记摆在了畅销榜第一排。"}],"images":{},"groups":{"A":"夜班书店 · 开篇试读"},"project":"Shortlist · 试一轮","start":"blind","blind":{"A":{"base":"A01","focus":"text","checks":["读完第一句，想知道后面发生了什么吗？","最后留下的悬念看得懂吗？"]}},"revision":"52a5b4152dc1857433d829"}</script>
+<script>'use strict'
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)], html=x=>String(x??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','>':'&gt;','<':'&lt;',"'":'&#39;','"':'&quot;'}[c]))
+const payload=JSON.parse($('#data').textContent),{images,project,revision}=payload
+document.title='Shortlist · '+project
+const levels=['夯','顶级','人上人','NPC','拉完了'], swatches=[['#ffebe9','#b13531'],['#fff0d8','#995713'],['#daf4e9','#117155'],['#e6eeff','#354e9b'],['#eeeaf5','#654f7c'],['#f2f2f6','#737783']]
+const icon=(id,cl='')=>'<svg class="'+cl+'"><use href="#'+id+'"/></svg>'
+const color=i=>'--wash:'+swatches[i][0]+';--color:'+swatches[i][1]
+const sets={...payload.groups,X:'导入作品'},items=payload.items,storageKey='shortlist-2-'+revision,votes={up:'很不错',down:'不太行'}
+let db=Object.create(null),cat=items[0]?.set||'X',pos=0,mode=payload.start||'single',view='tier',timer,storable=true,holding='',pending=null
+const list=()=>items.filter(x=>x.set===cat),pick=()=>list()[pos],data=x=>db[x.id]||{score:null,vote:'',tier:'',tags:[],note:'',marks:[]}
+let blindDB=Object.create(null),blindView=null
+const arenas=Object.create(null),drafts=Object.create(null)
+const asset=x=>x?.sex||x?.art||x?.url
+const byId=id=>items.find(x=>x.id===id)
+const rated=r=>r.score!=null||r.vote||r.tier||r.tags.length||r.note.trim()||r.marks.length
+const done=x=>Boolean(rated(data(x)))
+const count=()=>list().filter(done).length, pad=x=>String(x).padStart(2,'0')
+function normalize(obj){
+ const s=obj?.score
+ return {marks:safeMarks(obj?.marks),score:typeof s==='number'&&isFinite(s)&&s>=0&&s<=100?Math.round(s*100)/100:null,vote:['up','down'].includes(obj?.vote)?obj.vote:'',tier:levels.includes(obj?.tier)?obj.tier:'',tags:Array.isArray(obj?.tags)?obj.tags.filter(v=>typeof v==='string').slice(0,20).map(t=>t.slice(0,50)):[],note:typeof obj?.note==='string'?obj.note.slice(0,1200):''}
+}
+const original=Object.create(null)
+for(const x of items)if(x.seed){db[x.id]=normalize(x.seed);original[x.id]=JSON.stringify(db[x.id]);delete x.seed}
+for(const [k,a] of Object.entries(payload.initialArenas||{}))if(Object.hasOwn(sets,k))arenas[k]=a
+for(const [k,d] of Object.entries(payload.initialDrafts||{}))if(Object.hasOwn(sets,k)&&typeof d?.text==='string')drafts[k]={text:d.text.slice(0,1600),confirmed:false}
+if(payload.initialBlind)blindDB=Object.assign(Object.create(null),payload.initialBlind)
+try{const save=JSON.parse(localStorage.getItem(storageKey)||'{}')
+ for(const [k,v] of Object.entries(save.records||{}))if(byId(k)||/^X[a-f0-9]{64}$/.test(k))db[k]=normalize(v)
+ for(const key of Object.keys(sets)){if(save.arenas?.[key])arenas[key]=save.arenas[key];if(save.drafts?.[key])drafts[key]=save.drafts[key]}
+ if(items.some(x=>x.set===save.cat))cat=save.cat
+ if(save.blindDB)blindDB=Object.assign(Object.create(null),save.blindDB)
+ if(['single','rank','duel','insights','blind'].includes(save.mode))mode=save.mode
+ if(save.cat===cat&&list()[save.pos])pos=+save.pos
+}catch{storable=false}
+function store(){
+ try{localStorage.setItem(storageKey,JSON.stringify({records:db,cat,pos,arenas,drafts,blindDB,mode}));storable=true}catch{storable=false}
+}
+function toast(msg){clearTimeout(timer);$('#notice').textContent=msg;timer=setTimeout(()=>$('#notice').textContent='',3400)}
+function change(patch,x=pick()){
+ db[x.id]={...data(x),...patch}
+ if(!rated(db[x.id])&&!db[x.id].note)db[x.id]=normalize({})
+ invalidate(x.set)
+ store();sync(false)
+}
+function sync(refresh=true){
+ if(!pick())return
+ const x=pick(),a=data(x),n=count(),l=list().length
+ $('#total').textContent='已评 '+n+' / '+l;$('#prog').max=l;$('#prog').value=n;$('#todo').disabled=n===l
+ $('#saveState').textContent=storable?(done(x)?'已记在这台设备上 · 导出后可交给 Codex':'打分、赞踩、分档，任选一项即可'):'浏览器未保存，请及时导出反馈'
+ if(refresh){$('#score').value=a.score==null?'':a.score.toFixed(2);$('#note').value=a.note}
+ $('#range').value=a.score??0;$('#range').style.setProperty('--score',(a.score??0)+'%')
+ for(const k of ['vote','tier','tag'])for(const el of all('aside [data-'+k+']'))el.setAttribute('aria-pressed',String(k==='tag'?a.tags.includes(el.dataset.tag):a[k]===el.dataset[k]))
+ all('#strip button').forEach((b,i)=>{b.classList.toggle('marked',done(list()[i]));b.classList.toggle('active',i===pos);b.setAttribute('aria-current',String(i===pos))})
+ $('[data-act="prev"]').disabled=pos===0
+ $('[data-act="next"]').innerHTML=(pos+1===l?'查看本组排行':'下一项')+icon('next')
+}
+function bg(x){
+ if(x.sex)return 'background-image:url('+images[x.sex]+');background-size:310% 207%;background-position:'+([1,50,99][x.index%3])+'% '+(x.index<3?1.5:98.5)+'%'
+ return x.art?'background-image:url('+images[x.art]+')':x.url?'background-image:url('+x.url+')':''
+}
+function markdown(s){return html(s).split('\n').map(line=>{const m=line.match(/^(#{1,5})\s+(.+)/);if(m){const h=Math.min(4,m[1].length+1);return '<h'+h+'>'+m[2]+'</h'+h+'>'}return line.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^[-*] /,'• ')}).join('\n')}
+function media(x,full=false){
+ const expand=full?'':'<button aria-label="放大预览" class="enlarge" data-act="expand">'+icon('zoom')+'</button>'
+ if(x.file){
+  const head=full?'':'<div class="dochead">'+html(x.name)+expand+'</div>'
+  if(x.url)return head+'<div class="photo"><img alt="'+html(x.name)+'" src="'+x.url+'"></div>'
+  if(x.type==='html')return head+'<iframe title="静态网页预览" referrerpolicy="no-referrer" sandbox=""></iframe>'
+  return head+'<div class="document">'+(x.type==='md'?markdown(x.text):html(x.text))+'</div>'
+ }
+ const overlay=full?'':'<div class="count">'+pad(pos+1)+' / '+pad(list().length)+'</div>'+expand
+ return overlay+(x.sex?'<div class="avatar"><div class="piece" role="img" aria-label="'+html(x.name)+'" style="'+bg(x)+'"></div></div>':'<div class="picture" style="'+bg(x)+'"></div>')
+}
+function docPreview(box,x){
+ const f=box.querySelector('iframe');if(!f)return
+ const doc=document.createElement('template')
+ doc.innerHTML=x.text
+ doc.content.querySelectorAll('script,meta,link,base,iframe,frame,object,embed,svg,form,template,noscript,video,audio').forEach(n=>n.remove())
+ for(const e of doc.content.querySelectorAll('*'))for(const {name,value} of [...e.attributes])if(!['class','style','id','lang','dir','title','alt','colspan','rowspan','height','width'].includes(name)&&!(e.tagName==='IMG'&&name==='src'&&/^data:image\/(png|webp|jpeg|gif);base64,/i.test(value)))e.removeAttribute(name)
+ f.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src data:; style-src &#39;unsafe-inline&#39;; form-action &#39;none&#39;; base-uri &#39;none&#39;"><style>body{font:16px/1.7 sans-serif;padding:1em;overflow-wrap:anywhere}</style>'+doc.innerHTML
+}
+function show(){
+ document.body.classList.remove('blindActive');$('#blind').hidden=mode!=='blind'
+ if(!items.length)return emptyView()
+ $('#empty').hidden=true;all('nav button, [data-act="report"]').forEach(b=>b.disabled=false)
+ const l=list(),x=pick()
+ if(!x){cat=items[0].set;pos=0;return show()}
+ for(const [tab,sel] of Object.entries({single:'#view',rank:'#rank',blind:'#blind',duel:'#duels',insights:'#insights'}))if(mode!==tab)$(sel).replaceChildren()
+ $('#group').innerHTML=Object.entries(sets).filter(([v])=>items.some(x=>x.set===v)).map(([v,title])=>'<option value="'+html(v)+'">'+html(title)+'</option>').join('')
+ $('#group').value=cat;$('#duels').hidden=mode!=='duel';$('#insights').hidden=mode!=='insights';$('#tools2').hidden=mode!=='single';$('.progress').hidden=mode!=='single';$('.filters').hidden=false;$('#single').hidden=mode!=='single';$('#rank').hidden=mode!=='rank'
+ all('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===mode);b.setAttribute('aria-pressed',String(b.dataset.tab===mode))})
+ $('#serial').textContent='本组'+'  ·  '+(pos+1)+' / '+l.length
+ const n=l.length;$('#strip').style.cssText='--cols:'+Math.min(20,n)+';--count:'+n
+ $('#strip').innerHTML=l.map((z,i)=>'<button data-go="'+i+'" title="'+html(z.name)+'" aria-label="'+pad(i+1)+' '+html(z.name)+'">'+pad(i+1)+'</button>').join('')
+ if(mode==='blind')renderBlind()
+ else if(mode==='rank')board()
+ else if(mode==='duel')renderArena()
+ else if(mode==='insights')renderInsights()
+ else{
+  $('#tools2').innerHTML='<button class="annotate" data-act="marks">'+icon('pin')+'局部批注'+(data(x).marks.length?' · '+data(x).marks.length:'')+'</button>'
+  const target=$('#view');target.innerHTML=media(x)+(x.file?'':'<div class="copy"><h1>'+html(x.name)+'<i>'+html(x.kind)+'</i></h1><p>'+html(x.effect)+'</p>'+(x.example?'<div class="example"><b>举个例子</b>'+html(x.example)+'</div>':'')+'</div>')
+  docPreview(target,x)
+ }
+ $('#tiers').innerHTML=levels.map((v,i)=>'<button class="tier" style="'+color(i)+'" data-tier="'+v+'">'+v+'</button>').join('')
+ const options=payload.tags?.[cat]||['保留','很有趣','看不懂','太普通','排版乱','需要重做']
+ $('#tags').innerHTML=options.map(v=>'<button data-tag="'+html(v)+'">'+html(v)+'</button>').join('')
+ sync()
+ store()
+ if(mode==='single' && $('#strip').scrollWidth>$('#strip').clientWidth){const active=$('#strip .active');$('#strip').scrollLeft+=active.getBoundingClientRect().left-$('#strip').getBoundingClientRect().left-$('#strip').clientWidth/2+active.clientWidth/2}
+}
+function go(i){if(!list()[i])return;pos=i;mode='single';show();store();if(window.innerWidth<=830)scrollTo(0,0)}
+function chip(x,i,rank){
+ const a=data(x),v=[a.tier,votes[a.vote],...(rank?[]:a.score!=null?[a.score.toFixed(2)]:[])].filter(Boolean).join(' · ')
+ const style=bg(x),details=v||(!done(x)?'未评':'已留意见')
+ return '<button class="chip" data-go="'+i+'" draggable="true" title="'+html([x.name,...a.tags,a.note].filter(Boolean).join(' · '))+'">'+(rank?'<b>'+rank+'</b>':'')+'<i class="cover" style="'+style+'">'+(style?'':html(x.type))+'</i><span>'+html(x.name)+'<small>'+html(details)+'</small></span>'+(rank?'<em>'+(a.score==null?'—':a.score.toFixed(2))+'</em>':'')+'</button>'
+}
+function board(){
+ const l=list(),rank=$('#rank'), ratedOnly=l.filter(x=>data(x).score!=null)
+ rank.innerHTML='<div class="row"><h2>'+(view==='tier'?'拖动换档，点击可重评':'有分数的排在前面')+'</h2><select id="order" aria-label="榜单排序"><option value="tier">从夯到拉</option><option value="score">按分数</option></select></div>'
+ $('#order').value=view
+ const order=(x,y)=>(data(y).score??-1)-(data(x).score??-1)
+ if(view==='tier')rank.insertAdjacentHTML('beforeend',[...levels,''].map((tier,i)=>{
+  const rows=l.filter(x=>data(x).tier===tier).sort(order)
+  return '<div class="lane" data-lane="'+tier+'" style="'+color(i)+'"><strong>'+(tier||'未分档')+'</strong><div class="slots">'+(rows.map(x=>chip(x,l.indexOf(x))).join('')||'<small>拖到这里</small>')+'</div></div>'
+ }).join(''))
+ else rank.insertAdjacentHTML('beforeend','<div class="ranking">'+l.slice().sort(order).map((x,i)=>chip(x,l.indexOf(x),i<ratedOnly.length?1+ratedOnly.filter(y=>order(y,x)<0).length:'—')).join('')+'</div>')
+}
+const modal=$('#pop')
+function pop(title,content,full=false){
+ $('#popTitle').textContent=title;$('#inside').innerHTML=content;modal.classList.toggle('full',full)
+ if(!modal.open)modal.showModal()
+}
+function download(name,s,type){
+ const url=URL.createObjectURL(new Blob([s],{type})),a=document.createElement('a');a.href=url;a.download='Shortlist-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(url),16000)
+}
+async function ingest(files){
+ if(!files.length||$('#marks').open||document.body.classList.contains('blindActive'))return
+ const msgs=[];let first=null,report
+ for(const f of files){
+  try{
+   const ext=f.name.toLowerCase().split('.').pop()
+   if(f.size>40*1024*1024)throw Error('文件超过 40 MiB')
+   if(ext==='json'){if(report)throw Error('请每次只导入一份反馈');report=JSON.parse((await f.text()).replace(/^\uFEFF/,''));continue}
+   const isImg=/^(png|webp|jpg|jpeg|bmp|gif|avif)$/.test(ext)
+   if(!isImg&&!['md','txt','markdown','htm','html'].includes(ext))throw Error('该格式暂不支持')
+   const hash=await crypto.subtle.digest('SHA-256',await f.arrayBuffer()),id='X'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+   if(first==null)first=id
+   if(items.some(x=>x.id===id))continue
+   invalidate('X')
+   const x={id,set:'X',name:f.name,file:true,type:isImg?'图片':ext.startsWith('ht')?'html':ext==='txt'?'txt':'md'}
+   if(isImg)x.url=URL.createObjectURL(f);else x.text=await f.text()
+   items.push(x)
+  }catch(e){msgs.push(f.name+' · '+e.message)}
+ }
+ modal.close()
+ if(first){
+  cat=byId(first).set;pos=list().findIndex(x=>x.id===first);blindView=null
+  if(blindDB[cat]?.some?.(r=>!r.revealed&&hasBlindMedia(r,list()))){mode='blind';show()}else go(pos)
+ }
+ if(report)try{readReport(report)}catch(e){msgs.push(e.message)}
+ if(msgs.length)toast(msgs.slice(0,3).join('，'))
+}
+function chooseScore(s){
+ const v=s===''?null:Math.round(Math.max(0,Math.min(100,Number(s)))*100)/100
+ change({score:v});return v
+}
+$('#range').oninput=e=>{$('#score').value=chooseScore(e.target.value).toFixed(2)}
+$('#score').oninput=e=>{if(!e.target.validity.badInput)chooseScore(e.target.value)}
+$('#score').onchange=e=>{const n=chooseScore(e.target.value);e.target.value=n==null?'':n.toFixed(2)}
+$('#score').onblur=()=>sync()
+$('#note').oninput=e=>change({note:e.target.value})
+$('#group').onchange=e=>{cat=e.target.value;pos=0;blindView=null;show()}
+$('#files').onchange=e=>{ingest([...e.target.files]);e.target.value=''}
+$('#rank').onchange=e=>{view=e.target.value;board()}
+$('#rank').ondragstart=e=>{const b=e.target.closest('[data-go]');if(!b)return;holding=b.dataset.go;e.dataTransfer.setData('text/plain',holding)}
+document.addEventListener('dragover',e=>{e.preventDefault();const row=e.target.closest('[data-lane]');all('.over').forEach(r=>r.classList.remove('over'));if(row&&holding!=='')row.classList.add('over')})
+document.addEventListener('dragend',()=>{holding='';all('.over').forEach(r=>r.classList.remove('over'))})
+document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)return ingest([...e.dataTransfer.files]);const row=e.target.closest('[data-lane]');if(row&&holding!==''){change({tier:row.dataset.lane},list()[+holding]);board()}holding=''})
+document.addEventListener('keydown',e=>{if(!items.length||modal.open||$('#marks').open||mode!=='single'||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return
+ if(e.key==='ArrowLeft')go(pos-1);if(e.key==='ArrowRight')go(pos+1)})
+document.onclick=async e=>{
+ const el=e.target.closest('button');if(!el)return
+ const {act,tab,go:dest,tag,tier,vote}=el.dataset,x=pick(),a=x&&data(x)
+ if(tab){if(mode!=='blind'||tab!=='blind')blindView=null;mode=tab;show();return}
+ if(act==='marks')return editMarks(x)
+ if(act==='report'&&!document.body.classList.contains('blindActive'))return feedbackMenu()
+ if(dest!=null)return go(+dest)
+ if(tag)return change({tags:a.tags.includes(tag)?a.tags.filter(z=>z!==tag):[...a.tags,tag]})
+ if(tier)return change({tier:a.tier===tier?'':tier})
+ if(vote)return change({vote:a.vote===vote?'':vote})
+ switch(act){
+ case 'clear': if(done(x)){if(data(x).marks.length&&!confirm('同时清空这项的打分和局部批注？'))return;db[x.id]=normalize({});invalidate(cat);show()}break
+ case 'next':if(pos<list().length-1)go(pos+1);else{mode='rank';show();scrollTo(0,0)}break
+ case 'prev':go(pos-1);break
+ case 'todo':{const l=list();for(let n=1;n<=l.length;n++){const i=(pos+n)%l.length;if(!done(l[i])){go(i);break}}break}
+ case 'load':pop('导入作品或反馈','<button data-act="files" class="drop">'+icon('load')+'选文件，或直接拖进窗口</button><p class="modalText">可多选图片、Markdown、TXT 和单文件 HTML。三视图可以作为一张图导入。网页仅显示静态内容，不运行脚本或加载外链。每个文件上限 40 MiB。</p><p class="modalText">作品只在本次打开时预览。浏览器会按内容记住分数，重新导入原文件即可继续。也可以载入导出的反馈 JSON。</p>');break
+ case 'files':$('#files').click();break
+ case 'close':modal.close();break
+ case 'expand':pop(x.name,media(x,true),true);docPreview($('#inside'),x);break
+ case 'json':download('打分反馈.json',JSON.stringify(pack(),null,2),'application/json');modal.close();break
+ case 'md':download('打分意见.md',summary(),'text/markdown;charset=utf-8');modal.close();break
+ case 'clip':try{await navigator.clipboard.writeText(summary());toast('已复制，可粘贴回对话');modal.close()}catch{pop('复制已评意见','<textarea readonly rows="10"></textarea>');$('#inside textarea').value=summary();$('#inside textarea').select()}break
+ case 'merge':restoreReport();break
+ }
+}
+
+;
+// 用已知顺序定位新选手，允许并列。原始对决逐场保存，可重放和撤销。
+function replay(ids,log){
+ const rows=ids.length?[[ids[0]]]:[]
+ let cursor=1,turn=0
+ while(cursor<ids.length){
+  const candidate=ids[cursor]
+  let lo=0,hi=rows.length,placed=false
+  while(lo<hi){
+   const mid=Math.floor((lo+hi)/2),pivot=rows[mid][0]
+   const pair=turn%2?[candidate,pivot]:[pivot,candidate]
+   const choice=log[turn]
+   if(!choice)return {rows,cursor,pair,turn}
+   if(choice.a!==pair[0]||choice.b!==pair[1]||![...pair,'='].includes(choice.prefer))throw Error('对决顺序与候选不符')
+   turn++
+   if(choice.prefer==='='){rows[mid].push(candidate);placed=true;break}
+   if(choice.prefer===candidate)hi=mid
+   else lo=mid+1
+  }
+  if(!placed)rows.splice(lo,0,[candidate])
+  cursor++
+ }
+ if(turn!==log.length)throw Error('对决记录超出轮次')
+ return {rows,cursor,pair:null,turn}
+}
+function validateArena(value,members){
+ if(!value||!Array.isArray(value.ids)||!Array.isArray(value.log))return null
+ const ids=value.ids.slice(),valid=new Set(members.map(x=>x.id))
+ if(ids.length<2||new Set(ids).size!==ids.length||!ids.every(id=>valid.has(id)))return null
+ try{
+  const log=value.log.map(o=>({a:o.a,b:o.b,prefer:o.prefer}))
+  replay(ids,log);return {ids,log}
+ }catch{return null}
+}
+function shortlistPool(pool){
+ const fav=pool.filter(o=>['夯','顶级'].includes(data(o).tier)||data(o).vote==='up')
+ return fav.length>=2?fav:pool
+}
+function arenaState(){
+ const ar=validateArena(arenas[cat],list())||{ids:shortlistPool(list()).map(x=>x.id),log:[]}
+ arenas[cat]=ar
+ return {...replay(ar.ids,ar.log),...ar}
+}
+function comparisonCard(id,side){
+ const x=byId(id),label=side?'B':'A',img=asset(x)
+ const preview=x.file&&!x.url?(x.type==='html'?'<iframe sandbox="" title="静态内容"></iframe>':'<div class="readDuel">'+(x.type==='md'?markdown(x.text):html(x.text))+'</div>'):(img?'<div class="arenaArt'+(x.sex?' portrait':x.url?' external':'')+'"><i style="'+bg(x)+'"></i></div>':'')
+ return '<section class="contestant"><button class="expandDuel" data-zoom="'+side+'" aria-label="放大 '+label+'">'+icon('zoom')+'</button><span class="letter">'+label+'</span>'+preview+'<div class="arenaText"><h2>'+html(x.name)+'</h2><p>'+html(x.effect)+'</p>'+(x.example?'<small>'+html(x.example)+'</small>':'')+'</div><button class="voteDuel" data-pick="'+side+'"><kbd>'+label+'</kbd>更喜欢'+(side?'右边':'左边')+'</button></section>'
+}
+function drawPlaces(st){
+ let pos=1
+ return st.rows.map(row=>{
+ const i=pos;pos+=row.length
+ return row.map(id=>{const x=byId(id)
+ return '<button data-go="'+list().indexOf(x)+'" class="place"><b>'+pad(i)+'</b>'+(asset(x)?'<i style="'+bg(x)+'"></i>':'')+'<span>'+html(x.name)+'</span><small>'+html(row.length>1?'并列':st.pair?'暂定':'第 '+i+' 名')+'</small></button>'
+ }).join('')}).join('')
+}
+function renderArena(){
+ const root=$('#duels')
+ if(list().length<2){root.innerHTML='<div class="blank"><h2>还差一位对手</h2><p>同组有两项作品，就能开始对比。</p><button data-act="load">导入更多作品</button></div>';return}
+ const state=arenaState(),{cursor,ids,log,rows,pair}=state
+ const head='<div class="arenaHead row"><div><b>'+(pair?'第 '+(log.length+1)+' 场':'本组已排完')+'</b><small>'+ids.length+' 项参赛　·　'+log.length+' 场已完成</small></div><div class="inline"><button data-ar="roster">'+icon('tiles')+'挑选对手</button><button data-ar="undo" '+(log.length?'':'disabled')+'>'+icon('undo')+'撤回</button></div></div>'
+ const line='<div class="compareBar"><i style="width:'+((cursor-1)*100/(ids.length-1))+'%"></i></div>'
+ const ranks='<div class="places">'+drawPlaces(state)+'</div>'
+ root.innerHTML=head+line+(pair?'<div class="pair">'+pair.map(comparisonCard).join('')+'<em>VS</em></div><div class="arenaFoot"><button data-ar="tie">两边一样喜欢 <kbd>=</kbd></button></div><div class="row statusLine"><small>先排两项，再逐个插入。只比较还没排清的选项。</small><button class="link" data-ar="result">'+cursor+' / '+ids.length+' 已入榜　查看进度 ›</button></div>':'<div class="finalBoard"><h2>擂台排名</h2><p>共比了 '+log.length+' 场。点击作品复查原评分。</p>'+ranks+'<div class="inline"><button data-ar="reset">重新比一轮</button><button class="blue" data-tab="insights">看偏好总结</button></div></div>')
+ if(pair)all('.contestant').forEach((el,i)=>docPreview(el,byId(pair[i])))
+}
+function arenaRoster(){
+ const st=arenaState(),members=list()
+ pop('挑选参赛项','<div class="row poolTools"><button data-ar="all">全组</button><button data-ar="best">夯、顶级或点赞</button><button data-ar="none">清空选择</button></div><div id="roster">'+members.map((x,i)=>'<label><input type="checkbox" value="'+i+'" '+(st.ids.includes(x.id)?'checked':'')+'>'+(asset(x)?'<i style="'+bg(x)+'"></i>':'')+html(x.name)+'</label>').join('')+'</div><p class="modalText">至少选两项。更换名单会重新开赛，原作品评分保留。</p><button class="blue" data-ar="start">确认名单</button>')
+}
+function arenaAction(act){
+ if(mode!=='duel'||list().length<2)return
+ const s=arenaState()
+ if(act==='roster')return arenaRoster()
+ if(['all','none','best'].includes(act)){
+  all('#roster input').forEach(el=>{const z=data(list()[+el.value]);el.checked=act==='all'||act==='best'&&(['夯','顶级'].includes(z.tier)||z.vote==='up')});return
+ }
+ if(act==='result')return pop('当前顺序','<p class="modalText">还有 '+(s.ids.length-s.cursor)+' 项没有排定。对决不改变原来的打分。</p><div class="places">'+drawPlaces(s)+'</div>')
+ if(act==='start'||act==='reset'){
+  const ids=act==='start'?all('#roster input:checked').map(el=>list()[+el.value].id):s.ids
+  if(ids.length<2){$('#inside .modalText').textContent='请至少选两项再开始。';return}
+  if(act==='start'&&ids.join()===s.ids.join()){modal.close();return}
+  if(s.log.length&&!confirm('重新开赛会清除本组之前的对决记录。确认继续？'))return
+  arenas[cat]={ids,log:[]};modal.close()
+ }else if(act==='undo')s.log.pop()
+ else if(s.pair&&['0','1','tie'].includes(act)){
+  s.log.push({a:s.pair[0],b:s.pair[1],prefer:act==='tie'?'=':s.pair[+act]})
+ }else return
+ invalidate(cat);store();renderArena()
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return
+ if(el.dataset.ar||el.dataset.pick!=null)arenaAction(el.dataset.ar||el.dataset.pick)
+ if(el.dataset.zoom!=null){
+  const x=byId(arenaState().pair[+el.dataset.zoom])
+  pop(x.name,media(x,true),true);docPreview($('#inside'),x)
+ }
+ if(el.dataset.go!=null&&modal.open)modal.close()
+})
+document.addEventListener('keydown',e=>{
+ if(mode!=='duel'||!items.length||e.repeat||modal.open||$('#marks').open||e.target.matches('input,select,textarea')||e.ctrlKey||e.altKey||e.metaKey)return
+ const action={a:'0',b:'1','=':'tie',z:'undo'}[e.key.toLowerCase()]
+ if(action){e.preventDefault();arenaAction(action)}
+})
+
+;
+function safeMarks(ms){
+ if(!Array.isArray(ms))return []
+ const list=[]
+ for(const m of ms.slice(0,100)){
+  if(typeof m?.note!=='string'||!m.note.trim())continue
+  const note=m.note.trim().slice(0,600)
+  if(m.type==='quote'&&typeof m.quote==='string'&&m.quote.trim()&&Number.isSafeInteger(m.start)&&m.start>=0)list.push({type:'quote',start:m.start,quote:m.quote.slice(0,800),note})
+  if(m.type!=='region'||!Array.isArray(m.box)||m.box.length!==4)continue
+  const [x,y,w,h]=m.box
+  if(m.box.every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&w>0&&h>0&&x+w<=1.00001&&y+h<=1.00001)list.push({type:'region',box:m.box.slice(),note})
+ }
+ return list
+}
+function markCaption(m){
+ return m.type==='quote'?'“'+m.quote+'”':'图片 · 左、上、宽、高 '+m.box.map(v=>+(v*100).toFixed(1)+'%').join(' / ')
+}
+function editMarks(x){
+ const panel=$('#marks'),hasImg=Boolean(asset(x)),source=x.file?x.text:[x.name,x.effect,x.example].filter(Boolean).join('\n\n')
+ const entries=()=>data(x).marks
+ let index=-1,active=null,medium=hasImg?'region':'quote',start=null,observer
+ panel.innerHTML=`<div class="row"><strong>局部批注 · ${html(x.name)}</strong><button class="close" id="finish" aria-label="关闭批注">${icon('x')}</button></div>
+ <div class="markGrid"><div class="markLeft"><div class="inline pickMedia" ${hasImg&&source?'':'hidden'}><button data-surface="region">图上框选</button><button data-surface="quote">划词批注</button></div><div id="workPad"></div></div>
+ <div class="markRight"><b id="markTitle"></b><p class="modalText" id="markHint"></p>
+ <textarea id="pinNote" aria-label="批注意见" maxlength="600" rows="4" placeholder="这里想怎么改？哪一处要保留？"></textarea><div class="inline"><button class="blue" id="pinSave">保存批注</button><button id="pinClear">重新选</button><button id="pinDelete">删除</button></div>
+ <div id="pins"></div></div></div>`
+ panel.showModal()
+ const pad=$('#workPad'),note=$('#pinNote'),hint=$('#markHint')
+ const say=()=>{hint.textContent=active?(active.type==='region'?'已框选，写下意见后保存。':markCaption(active)):(medium==='region'?'拖动框出要改的地方。点击图片可标一个小区域。':'用鼠标或手指选中一句话，再写意见。'+(x.type==='html'?'这里显示网页源码。':''))}
+ function boxMarkup(box,i,current){
+  const [l,t,w,h]=box.map(a=>a*100)
+  return `<span class="pinRect${current?' current':''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><b>${i+1}</b></span>`
+ }
+ function boxes(){
+  const c=$('#canvas2');if(!c)return
+  c.innerHTML=entries().map((m,i)=>m.type==='region'&&i!==index?boxMarkup(m.box,i,false):'').join('')+(active?.type==='region'?boxMarkup(active.box,index<0?entries().length:index,true):'')
+ }
+ function resetTools(){
+  $('#markTitle').textContent=index<0?'新批注':'修改批注 '+(index+1)
+  $('#pinDelete').hidden=index<0
+  $('#pins').innerHTML='<b>已保存 · '+entries().length+'</b>'+entries().map((m,i)=>`<button data-pin="${i}" aria-pressed="${index===i}"><small>${padNum(i)}　${m.type==='region'?'框选':html(markCaption(m))}</small>${html(m.note)}</button>`).join('')
+  say()
+ }
+ function padNum(i){return String(i+1).padStart(2,'0')}
+ function select(i=-1,target=medium){
+  observer?.disconnect();hooks.abort();hooks=new AbortController()
+  index=i;active=entries()[index]||null;medium=active?.type||target;note.value=active?.note||''
+  all('[data-surface]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.surface===medium)))
+  resetTools()
+  if(medium==='quote'){
+   pad.innerHTML='<div id="quoteSource" tabindex="0"></div>'
+   const block=$('#quoteSource')
+   block.textContent=source
+   if(active){
+    const {start:s,quote:q}=active
+    if(source.slice(s,s+q.length)===q){
+     block.replaceChildren(source.slice(0,s),Object.assign(document.createElement('mark'),{textContent:q}),source.slice(s+q.length))
+     block.querySelector('mark').scrollIntoView({block:'nearest'})
+    }else hint.textContent='原文有变，请核对选句。'+markCaption(active)
+   }
+   const capture=()=>{
+    const sel=window.getSelection()
+    if(!sel.rangeCount||sel.isCollapsed||!block.contains(sel.anchorNode)||!block.contains(sel.focusNode))return
+    const range=sel.getRangeAt(0),pre=range.cloneRange()
+    pre.selectNodeContents(block);pre.setEnd(range.startContainer,range.startOffset)
+    const q=range.toString()
+    if(!q.trim()||q.length>800){active=null;hint.textContent='请选择 1 到 800 个字。';return}
+    active={type:'quote',start:pre.toString().length,quote:q};say()
+   }
+   block.onpointerup=block.onkeyup=capture
+   document.addEventListener('selectionchange',capture,{signal:hooks.signal})
+   return
+  }
+  pad.innerHTML='<div id="canvas2" style="'+bg(x)+'"></div>'
+  const c=$('#canvas2')
+  function fit(r){
+   if(!c.isConnected)return
+   const width=Math.min(pad.clientWidth,pad.clientHeight*r)
+   c.style.width=width+'px';c.style.height=width/r+'px'
+  }
+  const im=new Image()
+  im.onload=()=>{if(!c.isConnected)return;const r=x.sex?1:im.naturalWidth/im.naturalHeight;observer=new ResizeObserver(()=>fit(r));observer.observe(pad);fit(r)}
+  im.onerror=()=>{if(c.isConnected)hint.textContent='图片加载失败，请检查文件。'}
+  im.src=x.url||images[x.sex||x.art]
+  const point=e=>{
+   const b=c.getBoundingClientRect(),unit=v=>Math.min(1,Math.max(0,v))
+   return [unit((e.clientX-b.left)/b.width),unit((e.clientY-b.top)/b.height)]
+  }
+  c.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;e.preventDefault();start=point(e);c.setPointerCapture(e.pointerId)}
+  c.onpointermove=e=>{
+   if(!start||!c.hasPointerCapture(e.pointerId))return
+   const end=point(e),len=start.map((v,j)=>Math.max(.045,Math.abs(v-end[j]))),corner=start.map((v,j)=>Math.min(1-len[j],Math.max(0,(v+end[j]-len[j])/2)))
+   active={type:'region',box:[...corner,...len].map(v=>+v.toFixed(6))};boxes();say()
+  }
+  c.onpointerup=e=>{c.onpointermove(e);start=null}
+  c.onpointercancel=()=>{start=null}
+  boxes()
+ }
+ let hooks=new AbortController()
+ function dirty(){return note.value.trim()!==(entries()[index]?.note??'').trim()}
+ function canSwitch(){return !dirty()||confirm('这条批注还没有保存，放弃修改？')}
+ panel.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.id==='pinSave'){
+   if(!active){hint.textContent=medium==='region'?'请先框选图片上的位置。':'请先选中原文。';return}
+   if(!note.value.trim()){hint.textContent='请写一句意见。';note.focus();return}
+   if(index<0&&entries().length>=100){hint.textContent='每项最多 100 条批注。';return}
+   const next=entries().slice(),m={...active,note:note.value.trim()}
+   if(index<0)next.push(m);else next[index]=m
+   change({marks:next},x);select();hint.textContent='已保存。可以继续批注或关闭。';return
+  }
+  if(b.id==='pinDelete'){if(confirm('删除这条批注？')){change({marks:entries().filter((_,i)=>i!==index)},x);select()}return}
+  if(!canSwitch())return
+  if(b.dataset.surface)select(-1,b.dataset.surface)
+  if(b.dataset.pin!=null)select(+b.dataset.pin)
+  if(b.id==='pinClear')select()
+  if(b.id==='finish')panel.close()
+ }
+ panel.oncancel=e=>{if(!canSwitch())e.preventDefault()}
+ panel.onclose=()=>{observer?.disconnect();hooks.abort();panel.replaceChildren();show()}
+ select()
+}
+
+;
+// Blind Review keeps a second, independent score for each version in a round.
+const blindStr=(v,n=600)=>typeof v==='string'?v.slice(0,n):''
+const validPoints=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100?Math.round(v*100)/100:null
+const blindLetter=i=>i<26?String.fromCharCode(i+65):String(i+1)
+const blindDelta=(v,b)=>{const diff=Math.round(v*100)-Math.round(b*100);return (diff>0?'+':'')+(diff/100).toFixed(2)}
+const blindStates={'fixed':'已解决','partial':'还差一点','open':'没解决'}
+function shuffled(ids){
+ const a=ids.slice(),v=new Uint32Array(1)
+ for(let i=a.length-1;i>0;i--){
+  const n=i+1,limit=Math.floor(4294967296/n)*n
+  do crypto.getRandomValues(v);while(v[0]>=limit)
+  const j=v[0]%n
+  ;[a[j],a[i]]=[a[i],a[j]]
+ }
+ return a
+}
+function blindRound(value,members,allowDraft=false){
+ const ids=new Set(members.map(x=>x.id))
+ if(!value||!ids.has(value.base)||!Array.isArray(value.cards)||value.cards.length<2||value.cards.length>ids.size||!Array.isArray(value.criteria))throw Error('盲测缺少对应的原稿或改稿')
+ const revealed=value.revealed===true
+ if(!revealed&&!allowDraft)throw Error('只能导入已揭晓的盲测')
+ const criteria=value.criteria.slice(0,140).map(c=>({label:blindStr(c?.label,1200),mark:safeMarks([c?.mark])[0]||null}))
+ const cards=value.cards.map(c=>{
+  if(!ids.delete(c?.id))throw Error('盲测作品缺失或重复')
+  const score=validPoints(c.score)
+  if(revealed&&score==null)throw Error('盲测分数缺失')
+  return {id:c.id,score,note:blindStr(c.note),checks:criteria.map((_,i)=>revealed&&c.id!==value.base&&Object.hasOwn(blindStates,c.checks?.[i])?c.checks[i]:'')}
+ })
+ if(ids.has(value.base))throw Error('盲测缺少原稿')
+ const focus=['auto','image','text'].includes(value.focus)?value.focus:'auto'
+ return {base:value.base,criteria,cards,focus,revealed,prior:validPoints(value.prior),pos:Number.isInteger(value.pos)&&cards[value.pos]?value.pos:0,when:blindStr(value.when,32)}
+}
+function makeBlind(config){
+ const base=byId(config.base),variants=config.variants||list().filter(x=>x.id!==config.base).map(x=>x.id)
+ if(!base||!list().includes(base)||!variants.length)throw Error('请选一份原稿和至少一份改稿')
+ const a=data(base),ids=[base.id,...variants],criteria=a.marks.map(mark=>({label:mark.note,mark:{...mark}}))
+ if(config.notes!==false){
+  if(a.note.trim())criteria.push({label:a.note.trim()})
+  for(const tag of a.tags)criteria.push({label:'原稿标签 · '+tag})
+ }
+ for(const label of config.checks||[])if(typeof label==='string'&&label.trim())criteria.push({label:label.trim()})
+ if(config.focus==='image'&&ids.some(id=>!asset(byId(id))))throw Error('只看图时，每个版本都需要图片。')
+ if(config.focus==='text'&&ids.some(id=>{const x=byId(id);return !(x?.effect||x?.text)}))throw Error('只看文案时，每个版本都需要正文。')
+ const cards=shuffled(ids).map(id=>({id,score:null}))
+ return blindRound({base:base.id,focus:config.focus,prior:a.score,criteria,cards},list(),true)
+}
+function hasBlindMedia(r,itemsInGroup){
+ const ids=new Set(itemsInGroup.map(x=>x.id))
+ return Array.isArray(r?.cards)&&r.cards.every(c=>ids.has(c?.id))
+}
+function blindExport(){
+ const out={}
+ for(const k of new Set(items.map(x=>x.set))){
+  if(!Array.isArray(blindDB[k]))continue
+  const result=[]
+  for(const raw of blindDB[k]){
+   if(!raw?.revealed||!hasBlindMedia(raw,items.filter(x=>x.set===k)))continue
+   const r=blindRound(raw,items.filter(x=>x.set===k))
+   const base=r.cards.find(c=>c.id===r.base)
+   result.push({...r,cards:r.cards.map((c,i)=>({...c,code:blindLetter(i),delta:+blindDelta(c.score,base.score),rank:r.cards.filter(z=>z.score>c.score).length+1}))})
+  }
+  if(result.length)out[k]=result
+ }
+ return out
+}
+function blindSummary(rounds){
+ const lines=[]
+ for(const [i,r] of (rounds||[]).entries()){
+  lines.push('','### 改稿盲测 · 第 '+(i+1)+' 轮')
+  for(const c of r.cards.slice().sort((a,b)=>a.rank-b.rank)){
+   const diff=c.id===r.base?'原稿':(c.delta>0?'+':'')+c.delta.toFixed(2)
+   lines.push('- '+c.code+'　'+byId(c.id).name+'　'+c.score.toFixed(2)+'（'+diff+'）'+(c.note?'　'+c.note:''))
+   if(c.id!==r.base)r.criteria.forEach((q,i)=>lines.push('  - '+q.label+' · '+(blindStates[c.checks[i]]||'未核对')+(q.mark?'　'+markCaption(q.mark):'')))
+  }
+ }
+ return lines
+}
+function blindLobby(root,history){
+ const members=list(),last=history.at(-1)
+ const base=last?.base||members[0].id
+ const options=members.map((x,i)=>'<option value="'+i+'" '+(x.id===base?'selected':'')+'>'+html(x.name)+'</option>').join('')
+ root.innerHTML=`<div class="blindSetup"><div><div class="bStamp">${icon('blind-eye')} BLIND REVIEW</div><h2>改完，真的更好了吗？</h2>
+ <p>选一份原稿和几份改稿。系统会打乱顺序，隐藏文件名、旧分数和批注。全部评分后，再看哪一版进步最多。</p>
+ <label for="blindBase">原稿</label><select id="blindBase">${options}</select>
+ <label for="blindFocus">评审内容</label><select id="blindFocus"><option value="auto">图片与正文</option><option value="image">只看图片</option><option value="text">只看文案</option></select>
+ <label for="blindChecks">揭晓后要核对什么</label><textarea rows="3" maxlength="1500" id="blindChecks" placeholder="每行写一项，例如「标题在手机上看得清吗？」"></textarea><small id="blindInherited"></small></div>
+ <div><div class="row"><h3>参评改稿</h3><button class="link" data-br="invert">反选</button></div><div id="blindChoices"></div><p class="bSub">作品里的水印、自带标题仍会显示。开始前检查一下，别让版本名泄题。</p><button class="blue" id="startBlind" data-br="start">打乱顺序，开始盲测 ${icon('next')}</button><p role="alert" id="blindErr"></p></div></div>`
+ const prior=()=>members[+$('#blindBase').value]
+ function choices(){
+  const a=data(prior())
+  $('#blindInherited').textContent='自动带入原稿的 '+a.marks.length+' 条批注、'+a.tags.length+' 个标签'+(a.note.trim()?'和评语。':'。')
+  $('#blindChoices').innerHTML=members.map((x,i)=>x===prior()?'':`<label><input type="checkbox" value="${i}" checked>${asset(x)?'<i style="'+bg(x)+'"></i>':''}<span>${html(x.name)}</span></label>`).join('')
+  $('#startBlind').disabled=members.length<2
+ }
+ choices();$('#blindBase').onchange=choices
+ root.querySelector('[data-br="invert"]').onclick=()=>all('#blindChoices input').forEach(el=>el.checked=!el.checked)
+ $('#startBlind').onclick=()=>{
+  try{
+   const config={base:prior().id,variants:all('#blindChoices input:checked').map(el=>members[+el.value].id),checks:$('#blindChecks').value.split('\n').slice(0,18),focus:$('#blindFocus').value}
+   blindDB[cat].push(makeBlind(config));blindView=null;show();scrollTo(0,0)
+  }catch(e){$('#blindErr').textContent=e.message}
+ }
+}
+function blindMedia(x,focus){
+ const art=focus!=='text'&&asset(x)?`<div class="blindImage${x.sex?' tile':''}"><i style="${bg(x)}"></i></div>`:''
+ if(focus==='image')return art
+ if(x.file&&!x.url&&!x.effect){
+  if(x.type==='html')return '<iframe title="匿名静态内容" referrerpolicy="no-referrer" sandbox=""></iframe>'
+  return '<div class="bDoc">'+(x.type==='md'?markdown(x.text):html(x.text))+'</div>'
+ }
+ const copy=x.effect?`<div class="bWords"><p>${html(x.effect)}</p>${x.example?'<div>'+html(x.example)+'</div>':''}</div>`:''
+ return art+copy
+}
+function blindJudge(root,r){
+ document.body.classList.add('blindActive')
+ const n=r.cards.length,i=r.pos,c=r.cards[i],x=byId(c.id)
+ root.innerHTML=`<div class="blindHeader"><div class="bStamp">${icon('blind-eye')} 改稿盲测</div><span id="blindProgress"></span><button class="link" id="holdBlind">暂停并返回</button></div>
+ <div class="bLayout"><div class="bPreview"><div class="row"><b>版本 ${blindLetter(i)}</b><button class="link" id="blindZoom">${icon('zoom')}放大</button></div><div class="bContent">${blindMedia(x,r.focus)}</div></div>
+ <section class="bJudge"><div class="bSteps">${r.cards.map((_,j)=>'<button data-bstep="'+j+'" aria-current="'+(i===j)+'">'+blindLetter(j)+'</button>').join('')}</div>
+ <h2>这版你打几分？</h2><div class="bScore"><input id="blindNumber" type="number" min="0" max="100" step="0.01" placeholder="—" aria-label="盲测评分" value="${c.score==null?'':c.score.toFixed(2)}"><span>/ 100</span></div><input id="blindRange" aria-label="拖动给当前版本打分" type="range" min="0" max="100" step=".01" value="${c.score??0}"><div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+ <label for="blindNote">第一印象 <small>选填</small></label><textarea id="blindNote" rows="3" maxlength="600" placeholder="最喜欢哪里？什么地方还可以改？">${html(c.note)}</textarea>
+ <p class="bSub" id="blindHelp"></p><div class="bottom"><button id="bPrev" ${i?'':'disabled'}>上一版</button><button id="bNext" class="blue"></button></div></section></div>`
+ docPreview(root,x)
+ const field=$('#blindNumber'),slider=$('#blindRange')
+ function refresh(){
+  store()
+  const completed=r.cards.filter(a=>a.score!=null).length
+  $('#blindProgress').textContent='已评分 '+completed+' / '+n
+  $('#bNext').textContent=completed===n?'揭晓结果':'下一版'
+  $('#bNext').disabled=c.score==null
+  $('#blindHelp').textContent=storable?'本轮单独计分。揭晓前可以来回改分，揭晓后锁定。':'暂时无法记住进度，请在当前页面完成盲测。'
+  all('[data-bstep]').forEach((el,j)=>el.classList.toggle('scored',r.cards[j].score!=null))
+ }
+ function move(j){r.pos=j;show();scrollTo(0,0)}
+ field.oninput=()=>{c.score=validPoints(field.valueAsNumber);slider.value=c.score??0;refresh();if(c.score==null&&field.value)$('#blindHelp').textContent='请填写 0 到 100 之间的分数。'}
+ field.onblur=()=>{field.value=c.score==null?'':c.score.toFixed(2)}
+ slider.oninput=()=>{c.score=validPoints(slider.valueAsNumber);field.value=c.score.toFixed(2);refresh()}
+ $('#blindNote').oninput=e=>{c.note=e.target.value;store()}
+ all('[data-bstep]').forEach(el=>el.onclick=()=>move(+el.dataset.bstep))
+ $('#bPrev').onclick=()=>move(i-1)
+ $('#bNext').onclick=()=>{
+  if(c.score==null)return
+  for(let j=1;j<n;j++){const target=(j+i)%n;if(r.cards[target].score==null)return move(target)}
+  r.revealed=true;r.when=new Date().toISOString();blindView=null;invalidate(cat);show();scrollTo(0,0)
+ }
+ $('#holdBlind').onclick=()=>{if(confirm('将显示原作品名称。当前盲测会留在本机，再次进入「改稿盲测」即可继续。')){mode='single';show()}}
+ $('#blindZoom').onclick=()=>{pop('版本 '+blindLetter(i),'<div class="bContent bFull">'+blindMedia(x,r.focus)+'</div>',true);docPreview($('#inside'),x)}
+ refresh()
+}
+function inspectBlindMark(mark,x,y){
+ const text=v=>v.file?(v.text||''):[v.name,v.effect,v.example].filter(Boolean).join('\n\n')
+ function preview(v,isFirst){
+  if(mark.type==='quote'){
+   const s=text(v),start=mark.start,end=mark.start+mark.quote.length
+   const fragment=isFirst&&s.slice(start,end)===mark.quote?html(s.slice(0,start))+'<mark>'+html(mark.quote)+'</mark>'+html(s.slice(end)):html(s)
+   return '<div class="bDoc">'+fragment+'</div>'
+  }
+  if(!asset(v))return '<p>这版没有图片。</p>'
+  const [l,t,w,h]=mark.box.map(n=>n*100)
+  return '<div class="inspectArea"><div class="inspectFrame">'+(v.sex?'<i style="'+bg(v)+'"></i>':'<img alt="作品" src="'+(v.url||images[v.art])+'">')+(isFirst?'<span class="pinRect current" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%"></span>':'')+'</div></div>'
+ }
+ pop('对照原批注','<p class="modalText">'+html(mark.note)+'</p><div class="bSide">'+[x,y].map((v,i)=>'<section><h3>'+html(v.name)+'</h3>'+preview(v,!i)+'</section>').join('')+'</div>',true)
+ $('#inside mark')?.scrollIntoView({block:'center'})
+}
+function blindResults(root,r,history){
+ const sorted=r.cards.slice().sort((a,b)=>b.score-a.score),b=r.cards.find(c=>c.id===r.base)
+ const best=sorted.filter(c=>c.score===sorted[0].score),top=best.map(c=>byId(c.id).name).join('、')
+ let chosen=sorted.find(c=>c!==b)
+ const pending=c=>r.criteria.length-c.checks.filter(Boolean).length
+ const first=best.length>1?'并列第一':best[0]===b?'原稿胜出':'改稿胜出'
+ root.innerHTML=`<div class="bResult"><div class="row"><div><div class="bStamp">${icon('check')} ${first}</div><h2>${html(top)}</h2><div class="bSub">原稿本轮 ${b.score.toFixed(2)} 分${r.prior==null?'':'，之前的评分为 '+r.prior.toFixed(2)+' 分'}。分差均与本轮原稿比较。</div></div><button class="blue" data-act="report">${icon('save')}导出反馈</button></div><div class="bBoard">${sorted.map(c=>{
+ const rank=1+sorted.filter(y=>y.score>c.score).length,x=byId(c.id),id=r.cards.indexOf(c)
+ return `<button data-result="${id}" class="bRow" ${b===c?'disabled':''}><b>${pad(rank)}</b><span class="bVersion">${blindLetter(id)}</span><span class="bName">${html(x.name)}<small>${b===c?'原稿':r.criteria.length?'待核对 '+pending(c)+' 项':'改稿'}${c.note?'　·　'+html(c.note):''}</small></span><b>${c.score.toFixed(2)}</b><em class="${c.score>b.score?'plus':c.score<b.score?'minus':''}">${c===b?'基准':blindDelta(c.score,b.score)}</em></button>`
+ }).join('')}</div></div><div id="bCompare"></div>`
+ function compare(){
+  const x=byId(b.id),y=byId(chosen.id)
+  all('[data-result]').forEach(el=>el.setAttribute('aria-pressed',String(chosen===r.cards[+el.dataset.result])))
+  $('#bCompare').innerHTML=`<div class="bSide">${[x,y].map((v,i)=>'<section><h3>'+(i?'改稿':'原稿')+' · '+html(v.name.replace(/^(改稿|原稿)\s*·\s*/,''))+'</h3><div class="bContent">'+blindMedia(v,r.focus)+'</div></section>').join('')}</div>
+  ${r.criteria.length?'<div class="bCheck"><h3>这版解决了原来的问题吗？</h3>'+r.criteria.map((q,j)=>`<div class="bQuestion"><div><b>${html(q.label)}</b>${q.mark?'<button class="link" data-inspect="'+j+'">'+(q.mark.type==='quote'?'查看原句':'查看原框选')+' ›</button>':''}</div><div class="inline">${Object.entries(blindStates).map(([v,name])=>'<button data-fixed="'+v+'" data-check="'+j+'" aria-pressed="'+(chosen.checks[j]===v)+'">'+name+'</button>').join('')}</div></div>`).join('')+'</div>':''}`
+  all('.bSide section').forEach((el,i)=>docPreview(el,i?y:x))
+  all('[data-inspect]').forEach(el=>el.onclick=()=>inspectBlindMark(r.criteria[+el.dataset.inspect].mark,x,y))
+  all('[data-fixed]').forEach(el=>el.onclick=()=>{
+   const j=+el.dataset.check,v=el.dataset.fixed
+   chosen.checks[j]=chosen.checks[j]===v?'':v
+   all('[data-check="'+j+'"]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.fixed===chosen.checks[j])))
+   const info=$('[data-result="'+r.cards.indexOf(chosen)+'"] small')
+   info.textContent='待核对 '+pending(chosen)+' 项'+(chosen.note?'　·　'+chosen.note:'')
+   invalidate(cat);store()
+  })
+ }
+ all('[data-result]').forEach(el=>el.onclick=()=>{chosen=r.cards[+el.dataset.result];compare()})
+ compare()
+}
+function renderBlind(){
+ const root=$('#blind'),members=list()
+ if(members.length<2){root.innerHTML='<div class="blank"><h2>先准备一份原稿和一份改稿</h2><button data-act="load">导入作品</button></div>';return}
+ let history=[]
+ const saved=Array.isArray(blindDB[cat])?blindDB[cat]:[]
+ const missing=saved.filter(r=>!hasBlindMedia(r,members))
+ try{
+  history=saved.filter(r=>hasBlindMedia(r,members)).map(r=>blindRound(r,members,true))
+  if(!history.length&&payload.blind?.[cat]&&blindView==null)history.push(makeBlind(payload.blind[cat]))
+ }catch(e){
+  root.innerHTML='<div class="blank"><h2>无法还原这轮盲测</h2><p>'+html(e.message)+'</p><button data-act="load">补齐原文件</button></div>';return
+ }
+ blindDB[cat]=[...missing,...history]
+ const last=history.at(-1)
+ if(last&&!last.revealed)return blindJudge(root,last)
+ const index=blindView??(history.length-1)
+ root.innerHTML=history.length?`<div class="bHistory"><select id="bRound" aria-label="盲测轮次">${history.map((r,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>第 '+(i+1)+' 轮 · '+html(byId(r.base).name)+'</option>').join('')}<option value="-1" ${index===-1?'selected':''}>新建盲测</option></select><button id="bAgain">再开一轮</button></div><div id="bPanel"></div>`:'<div id="bPanel"></div>'
+ if(history.length){
+  $('#bRound').onchange=e=>{blindView=+e.target.value;show()}
+  $('#bAgain').onclick=()=>{blindView=-1;show()};$('#bAgain').hidden=index===-1
+ }
+ if(missing.length)root.insertAdjacentHTML('afterbegin','<p class="bSub">另有 '+missing.length+' 轮缺少原文件，补齐作品后可查看和导出。</p>')
+ if(index<0)return blindLobby($('#bPanel'),history)
+ blindResults($('#bPanel'),history[index],history)
+}
+
+;
+function emptyView(){
+ for(const sel of ['.filters','#rank','#duels','#insights','#single','#blind'])$(sel).hidden=true
+ all('nav button, [data-act="report"]').forEach(b=>b.disabled=true)
+ const empty=$('#empty');empty.hidden=false
+ empty.innerHTML=`<div class="blank"><span>${icon('tiles')}</span><h1>这次想挑哪一版？</h1><p>拖进一组图片或文稿，逐项打分，或直接两两对比。</p><button class="blue" data-act="files">${icon('load')}选择本地作品</button><p><small>图片 · 三视图 · Markdown · TXT · 静态 HTML</small></p><small>续评时同时选中原文件和反馈 JSON。内容只留在本机。</small></div>`
+}
+function invalidate(group){
+ const d=drafts[group]
+ if(d){d.confirmed=false;d.stale=true}
+}
+function tally(pool){
+ const sorted=pool.filter(x=>data(x).score!=null).sort((x,y)=>data(y).score-data(x).score)
+ const liked=pool.filter(x=>data(x).vote==='up'),bad=pool.filter(x=>data(x).vote==='down')
+ const high=pool.filter(x=>['夯','顶级'].includes(data(x).tier)),low=pool.filter(x=>data(x).tier==='拉完了')
+ const annotated=pool.filter(x=>{const a=data(x);return a.tags.length||a.note||a.marks.length})
+ const mean=sorted.length?(sorted.reduce((n,x)=>n+data(x).score,0)/sorted.length).toFixed(2):'—'
+ return {sorted,liked,bad,high,low,annotated,mean}
+}
+function brief(x){
+ const a=data(x);return [a.score==null?'':a.score.toFixed(2),votes[a.vote],a.tier,...a.tags].filter(Boolean).join(' · ')||(done(x)?'已留意见':'未评')
+}
+function rankState(k){
+ const ar=validateArena(arenas[k],items.filter(x=>x.set===k))
+ if(!ar)return null
+ const st=replay(ar.ids,ar.log)
+ return {...ar,ranking:st.rows,complete:!st.pair}
+}
+function sampleFor(k){
+ const v=payload.suggestions?.[k]
+ return v&&items.filter(x=>x.set===k).every(x=>original[x.id]===JSON.stringify(data(x)))?v:null
+}
+function makeDraft(pool,st){
+ const {sorted,high,liked,low,bad,annotated}=tally(pool)
+ const names=arr=>arr.slice(0,3).map(x=>'「'+x.name+'」').join('、')
+ const parts=[]
+ if(st?.complete)parts.push('下一轮优先拿擂台第一的 '+names(st.ranking[0].map(byId))+' 做对照。')
+ if(liked.length)parts.push('保留我点赞的 '+names(liked)+' 作为参考。')
+ if(high.length)parts.push('以 '+names(high)+' 的完成度为目标。')
+ if(!liked.length&&!high.length&&sorted.length>1&&data(sorted[0]).score>data(sorted.at(-1)).score)parts.push('对照 '+names([sorted[0]])+' 复核 '+names([sorted.at(-1)])+'。')
+ if(bad.length||low.length)parts.push('优先重看 '+names([...new Set([...bad,...low])])+'。')
+ const a=annotated.find(x=>data(x).marks.length)||annotated[0]
+ if(a){const r=data(a);parts.push('「'+a.name+'」'+(r.marks[0]?markCaption(r.marks[0])+' '+r.marks[0].note:r.note||r.tags.join('、')))}
+ return parts.join('\n').slice(0,1600)
+}
+function renderInsights(){
+ const pool=list(),{sorted,high,liked,low,bad,annotated,mean}=tally(pool),st=rankState(cat),s=sampleFor(cat),d=drafts[cat]
+ const evidence=x=>`<button class="proof" data-go="${pool.indexOf(x)}">${asset(x)?'<i style="'+bg(x)+'"></i>':''}<span>${html(x.name)}<small>${html(brief(x))}</small></span></button>`
+ const block=(title,arr)=>!arr.length?'':`<div class="evidence"><h3>${title}</h3><div class="inline">${arr.map(evidence).join('')}</div></div>`
+ const totalMarks=pool.reduce((n,x)=>n+data(x).marks.length,0)
+ const stats=[['已评',count()+' / '+pool.length],['平均分',mean],['有数字分',sorted.length],['局部批注',totalMarks],['已对决',st?.log.length||0]]
+ const pinGroup=annotated.map(x=>{const a=data(x);return `<div class="pinSummary">${evidence(x)}<div>${a.note?'<p>'+html(a.note)+'</p>':''}${a.marks.map((m,i)=>'<button data-revisit="'+pool.indexOf(x)+'" data-which="'+i+'"><small>'+html(markCaption(m))+'</small>'+html(m.note)+'</button>').join('')}</div></div>`}).join('')
+ const reference=st?.log.length?block(st.complete?'擂台第一':'擂台暂列第一',st.ranking[0].map(byId)):''
+ const top=sorted.slice(0,3),last=sorted.filter(x=>!top.includes(x)).slice(-3).reverse()
+ const proof=reference+block('高分作品',top)+block('得分靠后',last)+block('很不错',liked)+block('不太行',bad)+block('夯 / 顶级',high)+block('拉完了',low)
+ const quote=annotated.find(x=>data(x).marks.some(m=>m.type==='quote'))
+ const alternative=quote?data(quote).marks.find(m=>m.type==='quote'):null
+ const draft=d?.text??s?.rule??makeDraft(pool,st)
+ const blindCount=blindDB[cat]?.filter?.(v=>v.revealed)?.length||0
+ const blindLink=blindCount?'<section class="memo"><div class="row"><h2>盲测已揭晓 '+blindCount+' 轮</h2><button data-tab="blind">查看改稿分差</button></div></section>':''
+ const sample=s?`<section class="memo"><div class="row"><h2>我读到的偏好</h2><small>首轮反馈 · 待核对</small></div><p>${html(s.why)}</p><div class="inline">${s.ids.map(byId).filter(Boolean).map(evidence).join('')}</div><p class="caveat">${html(s.limit)}</p><h3>改一版试试 · ${html(byId(s.id)?.name)}</h3><div class="beforeAfter"><div><small>原稿</small>${html(byId(s.id)?.effect)}</div><div><small>修改建议</small>${html(s.after)}</div></div></section>`:`<section class="memo"><h2>下一轮怎么改</h2><p>${html(makeDraft(pool,st)||'还没有足够的差异。挑两个候选打一场，或给想改的细节加一条批注。')}</p>${alternative?'<div class="beforeAfter"><div><small>原文</small>'+html(alternative.quote)+'</div><div><small>你的修改要求</small>'+html(alternative.note)+'</div></div>':''}<small>将反馈交给 Codex，可进一步分析原因并给出具体改稿。</small></section>`
+ $('#insights').innerHTML=`<div class="stats">${stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div><div class="insightCols">
+ <div>${blindLink}${sample}<section class="memo"><div class="row"><h2>下一轮偏好</h2><span id="draftStatus"></span></div><textarea id="draftText" maxlength="1600" rows="4" placeholder="写一条能直接用来改稿的要求" aria-label="偏好草稿">${html(draft)}</textarea><p class="caveat">确认状态只随反馈导出。实际写入项目前，Codex 会向你核对修改样例。</p><div class="inline"><button id="approve" class="blue"></button><button data-act="report">${icon('save')}导出反馈</button></div></section></div>
+ <div><section class="memo"><div class="row"><h2>回看依据</h2><small>点击作品重新评审</small></div>${proof||'<p class="caveat">本组还没有分数、赞踩、高低档或对决结果。</p>'}${pool.some(x=>done(x)&&data(x).score==null)?block('评过，未打数字分',pool.filter(x=>done(x)&&data(x).score==null)):''}</section>
+ ${pinGroup?'<section class="memo"><h2>标签与批注</h2>'+pinGroup+'</section>':''}</div></div>`
+ const field=$('#draftText'),btn=$('#approve')
+ function state(){
+  const d=drafts[cat],yes=!!d?.confirmed
+  $('#draftStatus').textContent=yes?'已确认 · 待导出':d?.stale?'反馈有变 · 请复核':'草稿'
+  btn.disabled=!field.value.trim()
+  btn.textContent=yes?'撤销确认':'确认这条偏好'
+ }
+ state()
+ field.oninput=()=>{drafts[cat]={text:field.value,confirmed:false};state();store()}
+ btn.onclick=()=>{drafts[cat]={text:field.value,confirmed:!drafts[cat]?.confirmed};state();store()}
+ all('[data-revisit]').forEach(b=>b.onclick=()=>{go(+b.dataset.revisit);editMarks(pick());$('#pins [data-pin="'+b.dataset.which+'"]').click()})
+}
+function pack(){
+ const groups=[...new Set(items.map(x=>x.set))]
+ const results={},preferences={}
+ for(const k of groups){
+  const ar=rankState(k);if(ar)results[k]=ar
+  const d=drafts[k]
+  if(d)preferences[k]={text:d.text,confirmed:!!d.confirmed,stale:!!d.stale}
+  else if(sampleFor(k))preferences[k]={text:sampleFor(k).rule,confirmed:false}
+  else {const text=makeDraft(items.filter(z=>z.set===k),ar);if(text)preferences[k]={text,confirmed:false}}
+ }
+ return {format:'shortlist-2',project,revision,date:new Date().toISOString(),items:items.map(x=>({id:x.id,name:x.name,set:x.set,group:sets[x.set],kind:x.kind||x.type,effect:x.effect,example:x.example,reviewed:done(x),...data(x)})),arenas:results,preferences,blind:blindExport()}
+}
+function summary(){
+ const p=pack(),lines=['# '+project,'']
+ for(const k of new Set(items.map(x=>x.set))){
+  lines.push('## '+sets[k])
+  for(const x of items.filter(y=>y.set===k&&done(y))){
+   const a=data(x);lines.push('- '+x.id+' '+x.name+'　'+brief(x)+(a.note?'　'+a.note:''))
+   for(const m of a.marks)lines.push('  - '+markCaption(m)+'　'+m.note)
+  }
+  const ar=p.arenas[k],d=p.preferences[k]
+  lines.push(...blindSummary(p.blind[k]))
+  if(ar)lines.push('','擂台'+(ar.complete?'终榜':'暂列')+'　'+ar.ranking.map(r=>r.map(id=>byId(id).name).join(' = ')).join(' ＞ ')+'（'+ar.log.length+' 场）')
+  if(d?.text)lines.push('','偏好'+(d.confirmed?'（已确认，待核对写入）':'（待核对）'),'','> '+d.text.replaceAll('\n','\n> '))
+  lines.push('')
+ }
+ return lines.join('\n')
+}
+function feedbackMenu(){
+ pop('导出反馈',`<p class="modalText">全部分组 · 已评 ${items.filter(done).length} / ${items.length} 项 · ${items.reduce((n,x)=>n+data(x).marks.length,0)} 条批注。JSON 可带回原作品继续评审。</p><div class="choices"><button class="blue" data-act="json">${icon('save')}下载完整反馈 JSON</button><button data-act="md">下载可读版 Markdown</button><button data-act="clip">复制已评意见</button></div><p class="modalText">包含评分、对决、偏好和已揭晓的盲测。进行中的盲测仅保留在当前浏览器。导入文件只保留名称、内容指纹与选中的片段，原始素材请自行留存。</p>`)
+}
+function readReport(r){
+ if(!['shortlist-1','shortlist-2'].includes(r?.format)||!Array.isArray(r.items))throw Error('请选择 Shortlist 导出的反馈 JSON')
+ const entries=r.items.filter(v=>{const x=byId(v?.id);return x&&(x.name===v.name||/^X[a-f0-9]{64}$/.test(x.id))&&(!x.effect||x.effect===v.effect)&&(!x.example||x.example===v.example)})
+ if(!entries.length||entries.length!==r.items.length||new Set(entries.map(x=>x.id)).size!==entries.length)throw Error('候选不匹配。请先打开对应评审台或导入同一批原文件。')
+ const keys=[...new Set(entries.map(v=>byId(v.id).set))]
+ const valid={}
+ for(const k of keys)if(r.arenas?.[k]){
+  const ar=validateArena(r.arenas[k],entries.filter(v=>byId(v.id).set===k))
+  if(!ar)throw Error('对决记录与原作品不符，未载入')
+  valid[k]=ar
+ }
+ const recovered=Object.create(null)
+ for(const k of keys)if(r.blind?.[k]){
+  if(!Array.isArray(r.blind[k]))throw Error('盲测数据格式不正确')
+  recovered[k]=r.blind[k].map(round=>blindRound(round,entries.filter(v=>byId(v.id).set===k)))
+ }
+ pending={entries,keys,valid,prefs:r.preferences,recovered}
+ pop('恢复这份反馈？',`<p class="modalText">${html(r.project)} · ${entries.length} 项</p><p class="modalText">将替换对应作品的评分和批注，并覆盖相应分组的擂台、盲测历史（含未完成轮次）与草稿。导入的偏好需要重新确认。</p><div class="inline"><button data-act="close">取消</button><button class="blue" data-act="merge">恢复反馈</button></div>`)
+}
+function restoreReport(){
+ if(!pending)return
+ const {entries,keys,valid,prefs,recovered}=pending
+ for(const v of entries)db[v.id]=normalize(v)
+ for(const k of keys){
+  if(valid[k])arenas[k]=valid[k];else delete arenas[k]
+  blindDB[k]=recovered[k]||[]
+  const d=prefs?.[k]
+  if(typeof d?.text==='string')drafts[k]={text:d.text.slice(0,1600),confirmed:false};else delete drafts[k]
+ }
+ pending=null;modal.close();cat=keys[0];pos=0;mode='insights';show();toast('已恢复 '+entries.length+' 项反馈')
+}
+
+;show()
+</script>
+</body></html>
