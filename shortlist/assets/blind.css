@@ -1,0 +1,104 @@
+nav{gap:clamp(10px,1.6vw,28px);margin-left:0}
+.inspectArea{display:flex;align-items:center;justify-content:center;flex:1;background:#f2f4f9}
+.inspectFrame{position:relative;max-width:100%;line-height:0}
+.inspectFrame img{max-width:100%;max-height:60vh}
+.inspectFrame i{display:block;width:min(38vw,60vh);aspect-ratio:1}
+.bQuestion [data-inspect]{display:block;color:#424cd8}
+#blind{max-width:1160px;margin:0 auto 28px}
+body.blindActive nav,body.blindActive .tools,body.blindActive .filters{display:none}
+body.blindActive .head:after{content:"匿名评审　 /　 BLIND REVIEW";color:#717991;font-size:12px;letter-spacing:1px}
+.blindActive main{padding-top:clamp(14px,3.4vh,40px)}
+.blindHeader,.blindSetup,.bLayout,.bHistory,.bRow,.bSide,.bQuestion,.bSteps,.bScore,.bStamp,#blindChoices label{display:flex;align-items:center;gap:14px}
+.blindHeader,.bHistory{justify-content:space-between;margin-bottom:17px}
+.blindHeader span{margin-right:auto;font-size:14px;color:#67708c}
+.bStamp{color:var(--blue);font-size:14px;font-weight:650;gap:7px;letter-spacing:.7px}
+.blindSetup,.bLayout,.bSide{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.blindSetup,.bResult,.bCheck,.bSide section,.bJudge,.bPreview{background:white;box-shadow:0 7px 22px #20254c05;border-radius:20px;border:1px solid var(--rule);overflow:hidden}
+.blindSetup,.bJudge,.bResult,.bCheck{padding:clamp(18px,2.5vw,38px)}
+.blindSetup{gap:clamp(28px,6vw,80px)}
+.blindSetup h2,.bResult h2{font-size:clamp(24px,2.4vw,36px);line-height:1.4;margin:12px 0 9px;overflow-wrap:anywhere}
+.blindSetup p,.bSub{font-size:14px;color:#666f89;line-height:1.8}
+.blindSetup label,.bJudge label{display:block;margin:18px 0 8px;font-weight:600;font-size:14px}
+#blind select{max-width:100%;padding:9px 13px;border:1px solid var(--rule);border-radius:9px;background:#f9fafe}
+.blindSetup select{width:100%}
+#blindInherited,.bRow small,.bQuestion small{display:block;margin-top:5px;font-weight:400}
+#blindChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:49vh;overflow:auto}
+#blindChoices label{border:1px solid var(--rule);border-radius:12px;padding:9px 9px;cursor:pointer;margin:0;gap:9px;overflow-wrap:anywhere;font-size:14px;min-height:50px}
+#blindChoices label:has(:checked),.bRow[aria-pressed=true],.bQuestion button[aria-pressed=true]{background:#f0f2ff;border-color:#a7afff;color:#3540b5}
+#blindChoices i{display:block;flex:none;width:44px;height:44px;background-size:cover;background-position:center;border-radius:7px}
+#blindChoices input{accent-color:var(--blue);flex:none;width:15px;height:15px}
+#startBlind{padding:12px;width:100%}
+#blindErr{color:#b94437}
+.bLayout{grid-template-columns:minmax(0,1fr) minmax(340px,34%)}
+.bPreview,.bJudge,.bSide section{display:flex;flex-direction:column;min-width:0}
+.bPreview>.row,.bSide h3{padding:15px 22px;margin:0;border-bottom:1px solid var(--rule);font-size:16px;overflow-wrap:anywhere}
+.bContent{flex:1;display:flex;flex-direction:column;min-height:0}
+.bContent iframe,.bDoc{height:clamp(340px,61vh,780px);min-height:0;flex:auto}
+.bDoc{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;padding:25px;font-size:17px;line-height:1.8}
+.blindImage{flex:1;min-height:clamp(210px,36vh,550px);background:#f3f5fa;display:flex;align-items:center;justify-content:center;position:relative}
+.blindImage i{position:absolute;inset:0;display:block;background-size:contain;background-position:center;background-repeat:no-repeat}
+.blindImage.tile{min-height:min(58vh,500px,53vw)}
+.blindImage.tile i{max-width:100%;max-height:100%;aspect-ratio:1;inset:auto;width:min(58vh,500px,53vw)}
+.bWords{padding:clamp(21px,3vw,40px);overflow-wrap:anywhere;white-space:pre-line}
+.bWords p{margin:0;line-height:1.75;font-size:clamp(19px,1.65vw,26px);font-weight:540}
+.bWords div{font-size:16px;color:#65708d;margin-top:15px;padding-top:15px;border-top:1px solid var(--rule);line-height:1.75}
+.bWords:only-child{flex:1;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,#f3f5ff,transparent 65%);padding:clamp(26px,4vw,68px)}
+.bFull .blindImage{min-height:50dvh}
+.bFull .blindImage.tile i{width:min(72vh,80vw)}
+.bFull .blindImage.tile{min-height:min(72vh,80vw)}
+.bJudge{padding:clamp(19px,2.2vw,34px)}
+.bSteps{gap:7px;flex-wrap:wrap;max-height:124px;overflow:auto;padding:1px}
+.bSteps button{font-size:14px;position:relative;padding:8px;width:40px;line-height:22px}
+.bSteps .scored{color:var(--blue);background:#f1f3ff}
+.bSteps .scored:after{content:"";position:absolute;right:4px;top:4px;height:5px;width:5px;background:currentColor;border-radius:50%}
+.bSteps button[aria-current=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.bJudge h2{font-size:19px;margin:26px 0 4px}
+.bScore{align-items:baseline;color:var(--sub);gap:7px}
+#blindNumber{font:600 clamp(38px,3.7vw,52px)/1.4 Arial,sans-serif;letter-spacing:-1px;width:3.2em;border:none;color:var(--ink);appearance:textfield;padding:0}
+#blindNumber::-webkit-inner-spin-button,#blindNumber::-webkit-outer-spin-button{appearance:none}
+#blindRange{width:100%;margin:10px 0 7px;accent-color:var(--blue);cursor:pointer}
+.bJudge .bottom{margin-top:auto}
+.bJudge .bSub{font-size:13px}
+.bHistory select{min-width:0}
+.bHistory button{white-space:nowrap}
+.bBoard{display:grid;gap:8px;margin-top:20px}
+.bRow{display:grid;grid-template-columns:30px 33px minmax(0,1fr) 74px 76px;align-items:center;text-align:left;font-size:16px;padding:13px 20px;width:100%;font-variant-numeric:tabular-nums}
+.bRow:disabled{opacity:1;background:#f6f7fb}
+.bName,.bQuestion{overflow-wrap:anywhere}
+.bVersion{display:grid;place-items:center;aspect-ratio:1;background:#e9eaf6;color:#525b87;font-size:14px;border-radius:8px}
+.bRow em,.bRow>b:last-of-type{text-align:right;font-style:normal;font-weight:630}
+.bRow em{font-size:14px;color:#757f9c}
+.bRow .plus{color:#138564}.bRow .minus{color:#b53d42}
+.bSide,.bCheck{margin-top:20px}
+.bSide .bWords{padding:22px}
+.bSide .bWords p{font-size:18px}
+.bSide .blindImage.tile{min-height:min(38vh,36vw)}
+.bSide .blindImage.tile i{width:min(38vh,36vw)}
+.bCheck h3{margin:0 0 12px}
+.bQuestion{padding:14px 0;border-top:1px solid var(--rule);justify-content:space-between}
+.bQuestion .inline{flex-shrink:0}
+@media(max-width:1140px){nav svg{display:none}nav{gap:12px}.head .tools button{padding-inline:10px}}
+@media(max-width:970px){nav{gap:7px}nav button,nav button:hover:not(:disabled){font-size:13px}.head .tools svg{display:none}#blindChoices{grid-template-columns:minmax(0,1fr)}.bLayout{grid-template-columns:minmax(0,1fr) 318px;gap:15px}}
+@media(max-width:719px){
+ .head nav{gap:1px}.head nav button,.head nav button:hover:not(:disabled){font-size:clamp(11px,3.4vw,14px);padding-inline:2px}
+ .bLayout,.blindSetup,.bSide{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bLayout .blindImage{min-height:32vh}.bLayout .blindImage.tile{min-height:min(84vw,41vh)}.bLayout .blindImage.tile i{width:min(84vw,41vh)}
+ .bContent iframe,.bDoc{height:39vh}.bWords p{font-size:18px}.bWords div{font-size:14px}.bWords:only-child{padding:24px}
+ .bPreview>.row,.bSide h3{padding:10px 16px}.bJudge h2{font-size:16px;margin:13px 0 0}.bJudge label{margin-top:9px}
+ .bJudge textarea{height:65px}.bJudge .bottom{position:static;gap:8px;padding-bottom:0}
+ .blindHeader{margin-bottom:11px;gap:7px}.blindHeader span,.blindHeader button,.bStamp{font-size:12px}
+ body.blindActive .head{padding-bottom:12px}body.blindActive .head:after{font-size:10px;letter-spacing:0}
+ .bResult{padding:14px}.bResult>.row,.bQuestion{align-items:start;flex-direction:column}
+ .bRow{padding:9px 7px;grid-template-columns:20px 22px minmax(0,1fr) 43px 53px;font-size:13px;gap:6px}.bRow em,.bRow small{font-size:12px}
+ .bQuestion button{padding:7px 10px;font-size:13px}
+ .bSide .blindImage.tile{min-height:64vw}.bSide .blindImage.tile i{width:64vw}
+}
+@media(min-width:620px) and (max-height:520px) and (orientation:landscape){
+ .head nav{gap:6px}.head nav button,.head nav button:hover:not(:disabled){font-size:11px;padding-inline:1px}
+ .bLayout{grid-template-columns:minmax(0,1fr) 285px;gap:10px}
+ .bJudge{padding:10px 12px}.bSteps button{width:28px;padding:2px}.bJudge h2{font-size:14px;margin:7px 0 0}
+ .blindActive main{padding-top:6px}.blindHeader{margin-bottom:5px}.bJudge .bSub,.bJudge .scale{display:none}
+ .bJudge label{margin:5px 0;font-size:12px}.bJudge textarea{height:46px;padding:6px 10px}.bJudge .bottom{padding:6px 0 0}.bJudge .bottom button{padding:6px}
+ #blindNumber{font-size:25px}.bWords p{font-size:15px}.bWords,.bWords:only-child{padding:15px}.bPreview>.row{padding:6px 13px}
+ .bContent iframe,.bDoc{height:44vh}.blindImage{min-height:94px}
+}

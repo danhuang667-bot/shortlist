@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; frame-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shortlist · 作品评审</title>
+<style>/*STYLE*/</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M7 10H3v11h4zm0 0c3-2 5-5 5-8 4-.5 4.1 3.8 3 6h4q3 0 2 4l-1.4 6q-.5 2.8-3 2.8H7z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="load" viewBox="0 0 24 24"><path d="M4 20h16a1 1 0 0 0 1-1V8.5A1.5 1.5 0 0 0 19.5 7H12L9 4H4Q3 4 3 5v14q0 1 1 1zM12 10v7m-3.5-3.5h7"/></symbol>
+<symbol id="board" viewBox="0 0 24 24"><path d="M4 20v-8h4v8zm6 0V4h4v16zm6 0V9h4v11z"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="duel" viewBox="0 0 24 24"><path d="M12 3v18M3 6h5v12H3zM16 6h5v12h-5z"/></symbol>
+<symbol id="insight" viewBox="0 0 24 24"><path d="m12 3 1.9 6.1L20 11l-6.1 2L12 19l-2-6-6-2 6-1.9zM19 16v6m-3-3h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M4 10V5q0-1 1-1h5m4 0h5q1 0 1 1v5m0 4v5q0 1-1 1h-5m-4 0H5q-1 0-1-1v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="blind-eye" viewBox="0 0 24 24"><path d="M3 4l18 16M9 5c5-2 10 2 13 7a17 17 0 0 1-3 4M6 7a17 17 0 0 0-4 5c4 6 9 9 15 6M10 10a3 3 0 0 0 4 4"/></symbol>
+</defs></svg>
+<header><div class="head">
+<div class="brand"><svg viewBox="0 0 40 40" class="logo"><path fill="#333ed3" d="M5 6Q6 3 10 3H28L14 17H2z"/><path fill="#697af9" d="M14 17 28 3l10 5-14 15z"/><path fill="#333ed3" d="M38 8 34 31q-.6 4-5 4H9z"/><path fill="#98acff" d="m2 17 12 0 6 6L9 35z"/></svg>Shortlist</div>
+<nav><button data-tab="single"><svg><use href="#tiles"/></svg>逐项评审</button><button data-tab="duel"><svg><use href="#duel"/></svg>擂台</button><button data-tab="blind"><svg><use href="#blind-eye"/></svg>改稿盲测</button><button data-tab="rank"><svg><use href="#board"/></svg>排行榜</button><button data-tab="insights"><svg><use href="#insight"/></svg>偏好总结</button></nav>
+<div class="tools"><button data-act="load"><svg><use href="#load"/></svg>导入</button><button data-act="report" class="dark"><svg><use href="#save"/></svg>导出反馈</button></div></div></header>
+<main>
+ <div class="filters">
+  <div class="collection"><select id="group" aria-label="选择评审组"></select><svg><use href="#arrow"/></svg></div>
+  <div id="tools2"></div><div class="progress"><span id="total"></span><progress id="prog" value="0" max="20"></progress><button id="todo" data-act="todo">下一项待评</button></div>
+ </div>
+ <div id="single">
+ <div class="page">
+  <article id="view"></article>
+  <section class="navigator" aria-label="本组候选"><div class="row"><b id="serial"></b><span class="dim" id="hint">← → 切换</span></div><div id="strip"></div></section>
+ </div>
+ <aside>
+ <div class="row first"><b>我的评分</b><button data-act="clear" class="link"><svg><use href="#undo"/></svg>清空本项</button></div>
+ <div class="rate"><label><input type="number" min="0" max="100" step="0.01" placeholder="—" id="score" aria-label="评分，0 至 100，最多两位小数" inputmode="decimal"><span>/ 100</span></label>
+ <div class="votes"><button data-vote="up"><svg><use href="#up"/></svg>很不错</button><button data-vote="down"><svg class="down"><use href="#up"/></svg>不太行</button></div></div>
+ <input type="range" min="0" max="100" step=".01" value="0" id="range" aria-label="拖动打分"><div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+ <div class="segment"><div class="row"><b>从夯到拉</b><small>可单独评档</small></div><div id="tiers"></div></div>
+ <div class="segment reason"><div class="row"><b>说说原因</b><small>选填 · 可多选</small></div><div id="tags"></div>
+ <textarea rows="3" id="note" placeholder="哪一点值得留？哪里想改？" aria-label="补充意见" maxlength="1200"></textarea></div>
+ <div id="saveState" role="status"></div>
+ <div class="bottom"><button data-act="prev"><svg class="down"><use href="#next"/></svg>上一项</button><button data-act="next" class="blue">下一项<svg><use href="#next"/></svg></button></div>
+ </aside>
+ </div>
+ <section id="rank" hidden></section>
+<section id="blind" hidden></section><section id="duels" hidden></section><section id="insights" hidden></section><section id="empty" hidden></section>
+</main>
+<dialog id="marks" aria-label="局部批注"></dialog>
+<input id="files" type="file" hidden multiple accept=".json,.md,.markdown,.txt,.html,.htm,.png,.jpg,.jpeg,.webp,.avif,.gif,.bmp">
+<dialog id="pop" aria-label="操作"><div class="row"><strong id="popTitle"></strong><button class="close" data-act="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div><div id="inside"></div></dialog>
+<div id="notice" role="status"></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>
